@@ -126,6 +126,12 @@ class _Cuerpo extends StatelessWidget {
     if (provider.error != null) {
       return _Relleno(child: _TextoAviso('${provider.error!}\n\nDesliza hacia abajo para reintentar.'));
     }
+    // Las ventas del período no cargaron: armado así saldría venta Q0 contra el
+    // costo real, una pérdida que no existe.
+    if (dash.ventasSinCargar) {
+      return const _Relleno(child: _TextoAviso(
+          'No se pudieron cargar las ventas de este período.\n\nDesliza hacia abajo para reintentar.'));
+    }
     final d = provider.data;
     if (d.sinDatos) {
       return const _Relleno(

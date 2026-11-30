@@ -121,6 +121,12 @@ class _Cuerpo extends StatelessWidget {
     if (rent.error != null) {
       return _Relleno(child: _TextoAviso('${rent.error!}\n\nDesliza hacia abajo para reintentar.'));
     }
+    // Las ventas del período no cargaron: saldría "vendiste Q0" contra lo que
+    // sí se compró y se usó.
+    if (dash.ventasSinCargar) {
+      return const _Relleno(child: _TextoAviso(
+          'No se pudieron cargar las ventas de este período.\n\nDesliza hacia abajo para reintentar.'));
+    }
     final d = rent.data;
     if (d.netSales == 0 && d.cogs == 0 && d.purchases == 0) {
       return const _Relleno(

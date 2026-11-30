@@ -733,10 +733,51 @@ class DashboardProvider extends ChangeNotifier {
     setRange(_range.previous());
   }
 
+  /// Número de la última carga pedida. Solo esa puede escribir: cambiar de mes
+  /// rápido (o de negocio) dejaba que una carga vieja terminara DESPUÉS y
+  /// pintara sus cifras con la etiqueta del período nuevo. Cada `await` de
+  /// [load] pregunta si sigue vigente y, si no, se retira sin tocar nada.
+  int _cargaId = 0;
+
+  /// La última carga falló: no hay ventas del período elegido en memoria. Las
+  /// descargas de Excel que salen de ellas se niegan en vez de entregar un
+  /// archivo vacío o de otro período.
+  bool _ventasSinCargar = false;
+  bool get ventasSinCargar => _ventasSinCargar;
+
+  /// Tira todo lo que se armó para el período anterior. Si la carga falla,
+  /// nada de eso puede quedar a la vista con la etiqueta del período nuevo:
+  /// Rentabilidad, Compras vs Ventas, Cierres o el Excel de caja lo leen sin
+  /// mirar el error.
+  void _vaciarPeriodo() {
+    _rawCurrentOrders = [];
+    _rawPrevOrders = [];
+    _rawExpenses = [];
+    _rawPurchases = [];
+    _rawWeeklyOrders = [];
+    _rawMonthlyOrders = [];
+    _currentOrdersLocal = [];
+    _expenseItemsLocal = [];
+    _expenseItems = [];
+    _purchaseItems = [];
+    _openRegisters = [];
+    _closedRegisters = [];
+    _resumenCajasOk = false;
+    // Las señales de "gastos y cajas leídos" también: siguen siendo del
+    // período anterior y Utilidad por platillo las tomaría por buenas.
+    _expenseRawCount = -1;
+    _cajasLeidas = false;
+    _yearAgg = null;
+    _prevYearAgg = null;
+  }
+
   Future<void> load() async {
     if (_tenantId == null) return;
+    final carga = ++_cargaId;
+    bool vigente() => carga == _cargaId;
     _loading = true;
     _error = null;
+    _ventasSinCargar = false;
     // Liberar listas grandes del período anterior para que el GC pueda reclamar
     // memoria antes de iniciar los nuevos fetches, evitando pico de OOM.
     _currentOrders = [];
@@ -781,6 +822,7 @@ class DashboardProvider extends ChangeNotifier {
           _loadYearAggregate(_range.start.year),
           _loadYearAggregate(prev.start.year),
         ]);
+        if (!vigente()) return;
         _yearAgg = aggs[0];
         _prevYearAgg = aggs[1];
         _mark('agregados(actual+anterior) tickets=${_yearAgg?.totalOrders}');
@@ -791,6 +833,7 @@ class DashboardProvider extends ChangeNotifier {
           _fetchOrders(_range.start, _range.end),
           _fetchOrders(prev.start, prev.end),
         ]);
+        if (!vigente()) return;
         currentOrders = orderPair[0];
         prevOrders = orderPair[1];
         _mark('orders(actual+anterior) docs=${currentOrders.length}+${prevOrders.length}');
@@ -799,6 +842,7 @@ class DashboardProvider extends ChangeNotifier {
       // Etapa 0b: cargar clasificaciones: por categoria y por producto
       final categoryIds = _extractCategoryIds(currentOrders);
       final classMaps = await _fetchCategoryClassifications(categoryIds);
+      if (!vigente()) return;
       final classificationMap = classMaps.byId;
       final classificationByName = classMaps.byName;
       _mark('categoryClassifications');
@@ -807,6 +851,7 @@ class DashboardProvider extends ChangeNotifier {
       if (!_prodWasCached) {
         final prodMaps = await _fetchProductClassifications(
             classificationMap, classMaps.nameById);
+        if (!vigente()) return;
         _cachedProductClassificationMap = prodMaps.classification;
         _cachedProductCategoryNameMap = prodMaps.categoryName;
       }
@@ -829,6 +874,7 @@ class DashboardProvider extends ChangeNotifier {
         needsWeekly ? _fetchOrders(ws, we) : Future.value(const <Map<String, dynamic>>[]),
         needsMonthly ? _fetchOrders(monthStart, we) : Future.value(const <Map<String, dynamic>>[]),
       ]);
+      if (!vigente()) return;
       _mark('expenses+purchases+cashRegisters+methods+chart cajas=${(expResults[2] as List).length}');
 
       // Guardar el crudo (sin filtrar por sucursal) para poder recalcular al
@@ -863,8 +909,6 @@ class DashboardProvider extends ChangeNotifier {
       }
       debugPrint('[PERF] === load() TOTAL: ${_swTotal.elapsedMilliseconds}ms ===');
     } catch (e, st) {
-      _rawCacheValid = false;
-      _error = 'Error cargando datos: $e';
       Sentry.captureException(e, stackTrace: st, withScope: (scope) {
         scope.setTag('provider', 'dashboard');
         scope.setContexts('range', {
@@ -873,8 +917,18 @@ class DashboardProvider extends ChangeNotifier {
           'end': _range.end.toIso8601String(),
         });
       });
+      // Una carga vieja que falla no le borra la pantalla a la que la relevó.
+      if (!vigente()) return;
+      _rawCacheValid = false;
+      _ventasSinCargar = true;
+      _vaciarPeriodo();
+      // Sin "toca Reintentar": ese botón solo está en el Inicio, y este texto
+      // también lo muestran Propinas, Descuentos, Cortesías, Gastos y Cierres.
+      _error = 'No se pudieron cargar las ventas.\n'
+          'Intenta de nuevo en un momento.';
     }
 
+    if (!vigente()) return;
     _loading = false;
     notifyListeners();
     // La moneda cambió mientras se cargaba (llegaron las sucursales o los
@@ -2083,62 +2137,91 @@ class DashboardProvider extends ChangeNotifier {
 
   Future<List<Map<String, dynamic>>> _fetchOrders(
       DateTime start, DateTime end) async {
-    try {
-      // Dos queries en paralelo: Timestamp (órdenes normales) + ISO String (órdenes offline).
-      // Límite de 5000 como válvula de seguridad anti-OOM; un mes normal tiene < 3000 órdenes.
-      const kOrderLimit = 5000;
-      final startIso = start.toIso8601String().substring(0, 23);
-      final endIso   = end.toIso8601String().substring(0, 23);
+    // Sin try/catch a propósito: antes un fallo devolvía [] y el Inicio
+    // mostraba Q0 como si no se hubiera vendido nada. Ahora el error sube a
+    // load(), que pone la pantalla de error con "Reintentar".
+    //
+    // Dos consultas en paralelo: Timestamp (órdenes normales) + ISO String
+    // (órdenes offline). Cada una PAGINA hasta agotar el rango, con
+    // `orderBy` explícito y cursor por documento (dos cobros en el mismo
+    // segundo repetirían o saltarían página con un cursor por fecha).
+    //
+    // Antes era una sola consulta con limit(5000). Firestore ordena por el
+    // campo del rango, así que se quedaba con las 5.000 MÁS VIEJAS y tiraba
+    // el final del período sin avisar. El tope cuenta TODAS las sucursales
+    // (la de la pestaña se filtra después, en memoria): un negocio de 6
+    // sucursales con 5.621 órdenes en noviembre de 2026 perdía desde el
+    // 27 a las 15:57, y el mes de una sucursal salía Q8,933 debajo de la
+    // suma de sus semanas.
+    //
+    // kTope queda solo como válvula anti-OOM para rangos personalizados
+    // largos (el mes más grande conocido son ~5.600); si se alcanza, el
+    // rango se marca cortado como antes. Múltiplo de kPagina para que corte
+    // justo ahí y no una página después.
+    const kPagina = 5000;
+    const kTope = 10000;
+    // Fijo para todas las páginas: si entra otro negocio a media descarga,
+    // el cursor de uno no puede seguir en el otro.
+    final tenantId = _tenantId;
+    final startIso = start.toIso8601String().substring(0, 23);
+    final endIso   = end.toIso8601String().substring(0, 23);
 
+    Future<({List<QueryDocumentSnapshot<Map<String, dynamic>>> docs, bool cortado})>
+        paginar(String tag, Object desde, Object hasta) async {
       // [PERF] Cronometrar cada sub-query por separado para saber cuál se tarda.
-      Future<QuerySnapshot<Map<String, dynamic>>> _timed(String tag, Future<QuerySnapshot<Map<String, dynamic>>> f) async {
-        final sw = Stopwatch()..start();
-        final snap = await f;
-        debugPrint('[PERF] orders.$tag [${start.toIso8601String().substring(0,10)}]: ${sw.elapsedMilliseconds}ms docs=${snap.docs.length}');
-        return snap;
-      }
-
-      final snaps = await Future.wait([
-        _timed('ts', _firestore.orders
-            .where('tenant_id', isEqualTo: _tenantId)
-            .where('paid_at', isGreaterThanOrEqualTo: Timestamp.fromDate(start))
-            .where('paid_at', isLessThanOrEqualTo: Timestamp.fromDate(end))
-            .limit(kOrderLimit)
-            .get()),
-        _timed('str', _firestore.orders
-            .where('tenant_id', isEqualTo: _tenantId)
-            .where('paid_at', isGreaterThanOrEqualTo: startIso)
-            .where('paid_at', isLessThanOrEqualTo: endIso)
-            .limit(kOrderLimit)
-            .get()),
-      ]);
-
-      final clave = '${start.toIso8601String()}|${end.toIso8601String()}';
-      if (snaps.any((s) => s.docs.length >= kOrderLimit)) {
-        _rangosCortados.add(clave);
-      } else {
-        _rangosCortados.remove(clave);
-      }
-
-      final seen = <String>{};
-      final all  = <Map<String, dynamic>>[];
-      for (final doc in [...snaps[0].docs, ...snaps[1].docs]) {
-        if (seen.add(doc.id)) {
-          final data = doc.data();
-          data['_docId'] = doc.id;
-          all.add(data);
+      final sw = Stopwatch()..start();
+      final docs = <QueryDocumentSnapshot<Map<String, dynamic>>>[];
+      DocumentSnapshot<Map<String, dynamic>>? cursor;
+      var cortado = false;
+      while (true) {
+        var q = _firestore.orders
+            .where('tenant_id', isEqualTo: tenantId)
+            .where('paid_at', isGreaterThanOrEqualTo: desde)
+            .where('paid_at', isLessThanOrEqualTo: hasta)
+            .orderBy('paid_at')
+            .limit(kPagina);
+        if (cursor != null) q = q.startAfterDocument(cursor);
+        final snap = await q.get();
+        docs.addAll(snap.docs);
+        if (snap.docs.length < kPagina) break;
+        if (docs.length >= kTope) {
+          cortado = true;
+          break;
         }
+        cursor = snap.docs.last;
       }
-
-      // Sin filtro de sucursal: devolvemos crudo para poder cambiar de sucursal
-      // sin volver a consultar Firestore (ver _rebuildFromRaw).
-      return all.where((o) {
-        final orderStatus = o['status'] as String? ?? '';
-        return orderStatus != 'CANCELLED';
-      }).toList();
-    } catch (_) {
-      return [];
+      debugPrint('[PERF] orders.$tag [${start.toIso8601String().substring(0,10)}]: ${sw.elapsedMilliseconds}ms docs=${docs.length}');
+      return (docs: docs, cortado: cortado);
     }
+
+    final pags = await Future.wait([
+      paginar('ts', Timestamp.fromDate(start), Timestamp.fromDate(end)),
+      paginar('str', startIso, endIso),
+    ]);
+
+    final clave = '${start.toIso8601String()}|${end.toIso8601String()}';
+    if (pags.any((p) => p.cortado)) {
+      _rangosCortados.add(clave);
+    } else {
+      _rangosCortados.remove(clave);
+    }
+
+    final seen = <String>{};
+    final all  = <Map<String, dynamic>>[];
+    for (final doc in [...pags[0].docs, ...pags[1].docs]) {
+      if (seen.add(doc.id)) {
+        final data = doc.data();
+        data['_docId'] = doc.id;
+        all.add(data);
+      }
+    }
+
+    // Sin filtro de sucursal: devolvemos crudo para poder cambiar de sucursal
+    // sin volver a consultar Firestore (ver _rebuildFromRaw).
+    return all.where((o) {
+      final orderStatus = o['status'] as String? ?? '';
+      return orderStatus != 'CANCELLED';
+    }).toList();
   }
 
   PeriodMetrics _buildMetrics(
@@ -2889,43 +2972,71 @@ class DashboardProvider extends ChangeNotifier {
 
   /// Devuelve las órdenes canceladas del rango actual, filtrando en memoria por fecha.
   /// [local]: sin convertir, para el reporte de caja.
+  ///
+  /// Recorre TODAS las canceladas del negocio, de a páginas. Antes pedía
+  /// `limit(2000)` sin fecha: con más de 2.000 canceladas en la historia se
+  /// quedaba con 2.000 cualesquiera (por id de documento, no por fecha) y el
+  /// reporte de Cancelaciones y la hoja del Excel de caja salían cortos sin
+  /// aviso. La fecha de cancelación no se puede filtrar en el servidor: está
+  /// en tres campos (cancelled_at > updated_at > created_at), a veces como
+  /// Timestamp y a veces como texto, y no hay índice para ninguno.
+  ///
+  /// Si falla, el error sube a quien lo pidió (Cancelaciones muestra su
+  /// mensaje, la descarga avisa) en vez de devolver una lista vacía que se lee
+  /// como "nadie canceló nada".
   Future<List<Map<String, dynamic>>> fetchCancelledOrders({bool local = false}) async {
     if (_tenantId == null) return [];
-    try {
-      final snap = await _firestore.orders
-          .where('tenant_id', isEqualTo: _tenantId)
-          .where('status', isEqualTo: 'CANCELLED')
-          .limit(2000)
-          .get();
-
-      final start = _range.start;
-      final end   = _range.end;
-
-      final enRango = snap.docs.map((d) {
-        final data = d.data();
-        data['_docId'] = d.id;
-        return data;
-      }).where((o) {
-        if (!_passesLocationFilter(o['location_id'] as String?)) return false;
-        // Las canceladas usan cancelled_at > updated_at > created_at para la fecha
-        final raw = o['cancelled_at'] ?? o['updated_at'] ?? o['created_at'];
-        final dt = _toDateTime(raw);
-        if (dt == null) return false;
-        return !dt.isBefore(start) && !dt.isAfter(end);
-      }).toList();
-      // A la moneda de la vista, con el tipo de cambio del día en que se
-      // cancelaron.
-      if (local || !convierte) return enRango;
-      return [
-        for (final o in enRango)
-          if (factorDe(o['location_id'] as String?,
-                  _toDateTime(o['cancelled_at'] ?? o['updated_at'] ?? o['created_at']))
-              case final f?)
-            convertirFila(o, f),
-      ];
-    } catch (_) {
-      return [];
+    // Fijo antes de esperar: el cursor de un negocio no sigue en otro, y el
+    // rango y la sucursal son los que estaban elegidos al pedirlo (si cambian
+    // a media descarga, las páginas no pueden mezclar dos sucursales).
+    final tenantId = _tenantId;
+    final start = _range.start;
+    final end   = _range.end;
+    final sel = _selectedLocationId;
+    final permitidas = Set<String>.of(_allowedLocationIds);
+    // La misma regla que _passesLocationFilter, con la sucursal de ahora.
+    bool pasa(String? loc) {
+      if (sel != null && sel.isNotEmpty) return loc == sel;
+      if (permitidas.isNotEmpty) return loc != null && permitidas.contains(loc);
+      return true;
     }
+    const kPagina = 2000;
+
+    final enRango = <Map<String, dynamic>>[];
+    QueryDocumentSnapshot<Map<String, dynamic>>? cursor;
+    while (true) {
+      // Sin orderBy: el orden implícito es por id de documento, el mismo de
+      // la consulta de siempre, así que el cursor no pide ningún índice nuevo.
+      var q = _firestore.orders
+          .where('tenant_id', isEqualTo: tenantId)
+          .where('status', isEqualTo: 'CANCELLED')
+          .limit(kPagina);
+      if (cursor != null) q = q.startAfterDocument(cursor);
+      final snap = await q.get();
+
+      for (final d in snap.docs) {
+        final o = d.data();
+        if (!pasa(o['location_id'] as String?)) continue;
+        // Las canceladas usan cancelled_at > updated_at > created_at para la fecha
+        final dt = _toDateTime(o['cancelled_at'] ?? o['updated_at'] ?? o['created_at']);
+        if (dt == null || dt.isBefore(start) || dt.isAfter(end)) continue;
+        o['_docId'] = d.id;
+        enRango.add(o);
+      }
+      if (snap.docs.length < kPagina) break;
+      cursor = snap.docs.last;
+    }
+
+    // A la moneda de la vista, con el tipo de cambio del día en que se
+    // cancelaron.
+    if (local || !convierte) return enRango;
+    return [
+      for (final o in enRango)
+        if (factorDe(o['location_id'] as String?,
+                _toDateTime(o['cancelled_at'] ?? o['updated_at'] ?? o['created_at']))
+            case final f?)
+          convertirFila(o, f),
+    ];
   }
 
   /// Devuelve los order_ids (doc IDs de Firestore) que tienen factura certificada.

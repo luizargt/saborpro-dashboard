@@ -256,9 +256,15 @@ class _UtilidadPlatillosScreenState extends State<UtilidadPlatillosScreen> {
                 const LocationHeaderBar(),
                 Expanded(
                   child: UtilidadPlatillosView(
-                    datos: construirUtilidad(dash, rentabilidad, menu),
-                    cargando: menu.cargando && !menu.listo,
-                    error: menu.error,
+                    // Sin las ventas del período, la tabla diría "Sin ventas"
+                    // como si no se hubiera vendido nada: se muestra el error.
+                    datos: dash.ventasSinCargar
+                        ? null
+                        : construirUtilidad(dash, rentabilidad, menu),
+                    cargando: !dash.ventasSinCargar && menu.cargando && !menu.listo,
+                    error: dash.ventasSinCargar
+                        ? 'No se pudieron cargar las ventas de este período.'
+                        : menu.error,
                     vista: _vista,
                     periodo: dash.range.label,
                     calculandoGastos: calculandoGastos(dash, rentabilidad),

@@ -800,6 +800,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     final dp = context.read<DashboardProvider>();
     final ip = context.read<InventoryProvider>();
     if (dp.loading || ip.loading) throw StateError('Los datos todavía se están cargando');
+    // Si las ventas del período no cargaron, estos tres saldrían vacíos o con
+    // lo que quedó del período anterior: mejor que la descarga avise.
+    if (dp.ventasSinCargar && const {'caja', 'metodos', 'platillos'}.contains(item.id)) {
+      throw StateError('No se pudieron cargar las ventas de este período');
+    }
 
     // La vista de año no baja las órdenes: los totales los suma Firestore. Un Excel sí
     // necesita cada fila, así que se piden a propósito y paginadas, sin el tope que
