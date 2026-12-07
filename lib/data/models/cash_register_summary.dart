@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'aparatos_de_caja.dart';
+
 class CashRegisterSummary {
   final String id;
   final String userId;
@@ -61,6 +63,12 @@ class CashRegisterSummary {
   /// (`closed_by_admin`, ver `CierreAdmin`): quién la cerró. Nula si no la tiene.
   final Map<String, dynamic>? cierreAdmin;
 
+  /// Los aparatos que usaron la caja (`devices`), del que la abrió al último.
+  final List<AparatoDeCaja> aparatos;
+
+  /// El aparato del cierre que vale (`closed_on_device`).
+  final AparatoDeCaja? aparatoDelCierre;
+
   // Nombres de métodos personalizados: id → nombre
   final Map<String, String> customMethodNames;
   final String? locationName;
@@ -101,9 +109,20 @@ class CashRegisterSummary {
     this.closingNotes,
     this.cierresNoAplicados = const [],
     this.cierreAdmin,
+    this.aparatos = const [],
+    this.aparatoDelCierre,
     this.customMethodNames = const {},
     this.locationName,
   });
+
+  /// "Abierta y cerrada en SUNMI V2s"; null si el corte no lo sabe. Ver
+  /// [textoDeAparatos].
+  String? get textoAparatos => textoDeAparatos(
+        aparatos: aparatos,
+        abiertaEl: openedAt,
+        delCierre: aparatoDelCierre,
+        cerrada: !isOpen,
+      );
 
   bool get isOpen => status == 'open';
 
@@ -261,6 +280,8 @@ class CashRegisterSummary {
       closingNotes: closingNotes,
       cierresNoAplicados: cierresNoAplicados,
       cierreAdmin: cierreAdmin,
+      aparatos: aparatos,
+      aparatoDelCierre: aparatoDelCierre,
       customMethodNames: customMethodNames ?? this.customMethodNames,
       locationName: locationName ?? this.locationName,
     );
@@ -342,6 +363,8 @@ class CashRegisterSummary {
       cierreAdmin: map['closed_by_admin'] is Map
           ? Map<String, dynamic>.from(map['closed_by_admin'] as Map)
           : null,
+      aparatos: AparatoDeCaja.deMapa(map['devices']),
+      aparatoDelCierre: AparatoDeCaja.delCierre(map['closed_on_device']),
     );
   }
 }

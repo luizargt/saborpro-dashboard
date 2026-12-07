@@ -19,6 +19,7 @@ import '../../core/utils/formato_dinero.dart' show MonedaLocal;
 import '../../data/models/atencion_inicio.dart' show ParteTexto;
 import '../../data/models/cash_register_summary.dart';
 import '../../data/models/cierres_caja.dart';
+import 'aparatos_de_caja_linea.dart';
 import 'cierres_no_aplicados_block.dart';
 import 'inicio_ui.dart';
 import 'resumen_ui.dart';
@@ -488,6 +489,7 @@ class _CajaAbierta extends StatelessWidget {
           'Abierta desde ${_desde(caja.openedAt, ahora)}${sucursal != null && sucursal.isNotEmpty ? ' · $sucursal' : ''}',
           style: _t(13, FontWeight.w400, _C.muted),
         ),
+        if (caja.textoAparatos case final aparatos?) AparatosDeCajaLinea(aparatos),
       ],
     );
     final tiempo = Column(
@@ -671,6 +673,7 @@ class _Cabecera extends StatelessWidget {
       children: [
         Text(r.userName, style: _t(17, FontWeight.w700, _C.ink)),
         Text(rango, style: _t(13, FontWeight.w400, _C.muted)),
+        if (r.textoAparatos case final aparatos?) AparatosDeCajaLinea(aparatos),
         if (r.cerradaPorAdmin) Text(textoCerradaPorAdmin(r), style: _t(13, FontWeight.w600, _C.warn)),
       ],
     );

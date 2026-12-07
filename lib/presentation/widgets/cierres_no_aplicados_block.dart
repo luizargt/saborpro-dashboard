@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/utils/formato_dinero.dart' show MonedaLocal;
+import '../../core/utils/nombre_de_aparato.dart';
 import '../../data/models/cash_register_summary.dart';
 import 'inicio_ui.dart';
 
@@ -41,9 +42,8 @@ class CierresNoAplicadosBlock extends StatelessWidget {
 
   String _cierre(Map<String, dynamic> c, String signo) {
     final modelo = c['device_model'];
-    final en = modelo is String && modelo.trim().isNotEmpty && modelo.trim().toLowerCase() != 'desconocido'
-        ? ' en ${modelo.trim()}'
-        : '';
+    final aparato = nombreDeAparato(modelo is String ? modelo : null);
+    final en = aparato != null ? ' en $aparato' : '';
 
     // Los métodos propios por su nombre; los que no tienen nombre, en un solo
     // "otros".

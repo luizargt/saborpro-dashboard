@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:saborpro_reports/data/models/aparatos_de_caja.dart';
 import 'package:saborpro_reports/data/models/cash_register_summary.dart';
 import 'package:saborpro_reports/data/models/detalle_caja.dart';
 import 'package:saborpro_reports/presentation/widgets/detalle_caja_view.dart';
@@ -542,6 +543,51 @@ void main() {
           expect(tester.takeException(), isNull);
         }
       });
+    }
+  });
+
+  group('los aparatos en el encabezado', () {
+    final conAparatos = CashRegisterSummary(
+      id: 'cr-ana',
+      userId: 'u-ana',
+      userName: 'Ana Cosme',
+      status: 'closed',
+      openedAt: DateTime(2026, 11, 20, 18),
+      closedAt: DateTime(2026, 11, 21, 1, 25),
+      locationId: 'gt',
+      locationName: 'Restaurante Lena’s Atlantis',
+      aparatos: [
+        AparatoDeCaja(id: 'sunmi-1', modelo: 'SUNMI V2s', primeraVez: DateTime(2026, 11, 20, 18)),
+        AparatoDeCaja(id: 'tab', modelo: 'samsung SM-X115', primeraVez: DateTime(2026, 11, 20, 20)),
+        AparatoDeCaja(id: 'tel', modelo: 'iPhone16,2', primeraVez: DateTime(2026, 11, 20, 21)),
+      ],
+      aparatoDelCierre: const AparatoDeCaja(id: 'sam-1', modelo: 'samsung SM-A165M'),
+    );
+
+    Widget encabezado() => DetalleCajaEncabezado(
+          caja: conAparatos,
+          pestana: PestanaCaja.pedidos,
+          onPestana: (_) {},
+          onRegresar: () {},
+          pedidos: 6,
+          gastos: 2,
+        );
+
+    testWidgets('dice dónde se abrió, dónde se cerró y en qué más se usó', (tester) async {
+      await montar(tester, encabezado());
+      expect(
+        find.textContaining('Abierta en SUNMI V2s · cerrada en Samsung Galaxy A16 · también se usó en Samsung Galaxy Tab A9 y iPhone 15 Pro Max'),
+        findsOneWidget,
+      );
+    });
+
+    for (final size in tamanos) {
+      for (final escala in [1.0, 1.3]) {
+        testWidgets('no se sale a ${size.width.toInt()} con letra x$escala', (tester) async {
+          await montar(tester, encabezado(), size: size, escala: escala);
+          expect(find.byIcon(Icons.devices_rounded), findsOneWidget);
+        });
+      }
     }
   });
 }

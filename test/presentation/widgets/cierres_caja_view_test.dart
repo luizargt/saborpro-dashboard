@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:saborpro_reports/data/models/aparatos_de_caja.dart';
 import 'package:saborpro_reports/data/models/cash_register_summary.dart';
 import 'package:saborpro_reports/data/models/cierres_caja.dart';
 import 'package:saborpro_reports/presentation/widgets/cierres_caja_view.dart';
@@ -602,5 +603,82 @@ void main() {
       await montar(tester, cuerpo(), size: const Size(1280, 3000));
       expect(find.textContaining('recalculado'), findsNothing);
     });
+  });
+
+  group('los aparatos de cada caja', () {
+    Map<String, dynamic> aparato(String id, String modelo, String primeraVez) =>
+        {'id': id, 'model': modelo, 'platform': 'android', 'first_seen_at': primeraVez, 'last_seen_at': primeraVez};
+    final sunmi = aparato('sunmi-1', 'SUNMI V2s', '2026-11-20T18:00:00.000');
+    final samsung = aparato('sam-1', 'samsung SM-A165M', '2026-11-21T01:25:00.000');
+
+    testWidgets('abierta y cerrada en el mismo: el nombre una sola vez', (tester) async {
+      final r = ana(extra: {'devices': {'sunmi-1': sunmi}, 'closed_on_device': {'id': 'sunmi-1', 'model': 'SUNMI V2s'}});
+      await montar(tester, cuerpo(cierres: [cierre(r)], abiertas: const []));
+      expect(find.textContaining('Abierta y cerrada en SUNMI V2s'), findsOneWidget);
+    });
+
+    testWidgets('cerrada en otro: los dos, con el nombre comercial y sin el código', (tester) async {
+      final r = ana(extra: {
+        'devices': {'sunmi-1': sunmi, 'sam-1': samsung},
+        'closed_on_device': {'id': 'sam-1', 'model': 'samsung SM-A165M'},
+      });
+      await montar(tester, cuerpo(cierres: [cierre(r)], abiertas: const []));
+      expect(find.textContaining('Abierta en SUNMI V2s · cerrada en Samsung Galaxy A16'), findsOneWidget);
+      expect(find.textContaining('SM-A165M'), findsNothing);
+    });
+
+    testWidgets('la caja abierta dice en qué aparato está', (tester) async {
+      final enTablet = CashRegisterSummary(
+        id: 'm2',
+        userId: 'm2',
+        userName: 'Marta Ajiquichi',
+        status: 'open',
+        openedAt: DateTime(2026, 11, 21, 8, 2),
+        locationId: 'gt',
+        locationName: sucursal,
+        aparatos: [AparatoDeCaja(id: 'tab', modelo: 'samsung SM-X115', primeraVez: DateTime(2026, 11, 21, 8, 2))],
+      );
+      await montar(tester, cuerpo(cierres: const [], abiertas: [enTablet]));
+      expect(find.textContaining('Abierta en Samsung Galaxy Tab A9'), findsOneWidget);
+    });
+
+    testWidgets('sin datos de aparatos no aparece la línea', (tester) async {
+      await montar(tester, cuerpo());
+      expect(find.byIcon(Icons.devices_rounded), findsNothing);
+    });
+
+    for (final size in tamanos) {
+      for (final escala in [1.0, 1.3]) {
+        testWidgets('una línea larga no se sale a ${size.width.toInt()} con letra x$escala', (tester) async {
+          final r = ana(extra: {
+            'devices': {
+              'sunmi-1': sunmi,
+              'a': aparato('a', 'samsung SM-X216B', '2026-11-20T19:00:00'),
+              'b': aparato('b', 'samsung SM-X216B', '2026-11-20T20:00:00'),
+              'c': aparato('c', 'iPhone16,2', '2026-11-20T21:00:00'),
+              'd': aparato('d', 'Chrome · Windows', '2026-11-20T22:00:00'),
+              'sam-1': samsung,
+            },
+            'closed_on_device': {'id': 'sam-1', 'model': 'samsung SM-A165M'},
+          });
+          final abiertaLarga = CashRegisterSummary(
+            id: 'm3',
+            userId: 'm3',
+            userName: 'Marta Ajiquichi',
+            status: 'open',
+            openedAt: DateTime(2026, 11, 21, 8, 2),
+            locationId: 'gt',
+            locationName: sucursal,
+            aparatos: [
+              AparatoDeCaja(id: 'x', modelo: 'samsung SM-X216B', primeraVez: DateTime(2026, 11, 21, 8, 2)),
+              AparatoDeCaja(id: 'y', modelo: 'samsung SM-X216B', primeraVez: DateTime(2026, 11, 21, 9)),
+              AparatoDeCaja(id: 'z', modelo: 'iPhone16,2', primeraVez: DateTime(2026, 11, 21, 10)),
+            ],
+          );
+          await montar(tester, cuerpo(cierres: [cierre(r), cierre(juan())], abiertas: [abiertaLarga, vieja]), size: size, escala: escala);
+          expect(find.byIcon(Icons.devices_rounded), findsNWidgets(2));
+        });
+      }
+    }
   });
 }
