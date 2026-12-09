@@ -449,13 +449,15 @@ void main() {
 
     testWidgets('sin el complemento lo explica', (tester) async {
       await montar(tester, lista(complemento: false));
-      expect(find.text('Ponle una meta\na tu negocio'), findsOneWidget);
-      expect(find.text('Sabor te dice cada día cuánto vender para llegar a tu meta del mes.'), findsOneWidget);
-      expect(find.text('Actívalo en Sabor Suite'), findsOneWidget);
+      expect(find.text(kSinComplementoTitulo), findsOneWidget);
+      expect(kSinComplementoTitulo.replaceAll('\u00A0', ' '), 'Ponele una Meta de Venta a tu negocio');
+      expect(find.textContaining('Puedes poner una meta por sucursal, por empleado.'), findsOneWidget);
+      expect(find.textContaining('el avance, la proyección y cuánto te falta para llegar a la meta. Impulsa tus ventas con metas de venta.'), findsOneWidget);
+      expect(find.text('Actívalo en tu app de Sabor Suite:'), findsOneWidget);
       for (final paso in ['Más', 'Complementos', 'Metas de Venta']) {
         expect(find.text(paso), findsOneWidget, reason: paso);
       }
-      expect(find.text('Complemento de pago'), findsOneWidget);
+      expect(find.text('Complemento de pago'), findsNothing, reason: 'el dueño lo pidió quitar');
       expectSinEscritura();
     });
 

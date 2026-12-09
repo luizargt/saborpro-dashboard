@@ -20,11 +20,13 @@ const kQueCuentaMetas = '$kQueCuentaParaLaMeta $kCuandoSeCalcula';
 /// El aviso cuando el negocio no tiene el complemento. El dueño (2026-12-07/08):
 /// la vista sale siempre y, sin el complemento, invita a ponerse una meta y dice
 /// dónde se activa (su diseño, con estos textos).
-const kSinComplementoTitulo = 'Ponle una meta\na tu negocio';
-const kSinComplementoTexto = 'Sabor te dice cada día cuánto vender para llegar a tu meta del mes.';
-const kSinComplementoDonde = 'Actívalo en Sabor Suite';
+/// "a tu" va con espacio que no se parte, para que la "a" no quede sola al final
+/// del primer renglón.
+const kSinComplementoTitulo = 'Ponele una Meta de Venta a\u00A0tu negocio';
+const kSinComplementoTexto = 'Puedes poner una meta por sucursal, por empleado. Puedes configurar distintos tipos de metas, '
+    'y ver aquí el avance, la proyección y cuánto te falta para llegar a la meta. Impulsa tus ventas con metas de venta.';
+const kSinComplementoDonde = 'Actívalo en tu app de Sabor Suite:';
 const kSinComplementoRuta = ['Más', 'Complementos', 'Metas de Venta'];
-const kSinComplementoPago = 'Complemento de pago';
 
 Color _colorDe(FilaMeta f) => _colorDeEstado(f.estado, f.vigente);
 
@@ -283,10 +285,14 @@ class _SinComplemento extends StatelessWidget {
               child: Icon(Icons.outlined_flag_rounded, color: _C.accent, size: 24),
             ),
             const SizedBox(height: 18),
-            Text(kSinComplementoTitulo, textAlign: TextAlign.center, style: _t(telefono ? 21 : 23, FontWeight.w700, _C.ink, height: 1.2)),
+            // Angosto a propósito: en dos renglones, como en el diseño.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 340),
+              child: Text(kSinComplementoTitulo, textAlign: TextAlign.center, style: _t(telefono ? 21 : 23, FontWeight.w700, _C.ink, height: 1.2)),
+            ),
             const SizedBox(height: 10),
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 320),
+              constraints: const BoxConstraints(maxWidth: 460),
               child: Text(kSinComplementoTexto, textAlign: TextAlign.center, style: _t(14, FontWeight.w400, _C.muted, height: 1.5)),
             ),
             const SizedBox(height: 22),
@@ -305,8 +311,6 @@ class _SinComplemento extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 14),
-            Text(kSinComplementoPago, textAlign: TextAlign.center, style: _t(12, FontWeight.w400, _C.muted)),
           ],
         ),
       ),
