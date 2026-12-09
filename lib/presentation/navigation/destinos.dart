@@ -17,6 +17,9 @@ enum Destino {
   gastos,
   cierres,
   propinas,
+
+  /// Metas de Venta (complemento `sales_goals`).
+  metas,
   cortesias,
   cancelados,
 
@@ -52,6 +55,7 @@ abstract final class Destinos {
     Destino.gastos: InfoDestino('Gastos', Icons.receipt_long_rounded, SeccionNav.dinero, 'En qué se fue el dinero del negocio'),
     Destino.cierres: InfoDestino('Cierres de caja', Icons.point_of_sale_rounded, SeccionNav.dinero, 'Lo que cuadró, faltó o sobró en cada caja'),
     Destino.propinas: InfoDestino('Propinas', Icons.paid_outlined, SeccionNav.dinero, 'Quién recibe más y a qué hora se deja más'),
+    Destino.metas: InfoDestino('Metas de Venta', Icons.flag_outlined, SeccionNav.dinero, 'Cómo van las metas del negocio, las sucursales y el equipo'),
     Destino.cortesias: InfoDestino('Cortesías y donaciones', Icons.card_giftcard_rounded, SeccionNav.control, 'Lo que se regaló, quién y por qué'),
     Destino.cancelados: InfoDestino('Pedidos cancelados', Icons.cancel_outlined, SeccionNav.control, 'Lo anulado y el producto que se perdió'),
     Destino.notificaciones: InfoDestino('Notificaciones', Icons.notifications_active_outlined, null, 'Qué avisos te llegan al teléfono'),
@@ -131,9 +135,11 @@ abstract final class Destinos {
   }
 
   /// Si en el encabezado va el selector de fecha. Avisos y los ajustes de
-  /// notificaciones no dependen del período, y Despensa muestra las existencias de
-  /// HOY (ahí el selector no tendría efecto y solo confundiría).
-  static bool muestraFecha(Destino d) => d != Destino.avisos && d != Destino.notificaciones && d != Destino.despensa && d != Destino.descargas;
+  /// notificaciones no dependen del período, Despensa muestra las existencias de
+  /// HOY (ahí el selector no tendría efecto y solo confundiría) y las Metas tienen
+  /// su propio período (el del día, la semana o el mes de cada meta).
+  static bool muestraFecha(Destino d) =>
+      d != Destino.avisos && d != Destino.notificaciones && d != Destino.despensa && d != Destino.descargas && d != Destino.metas;
 
   /// "Configurar avisos" solo en Avisos.
   static bool muestraConfigurarAvisos(Destino d) => d == Destino.avisos;

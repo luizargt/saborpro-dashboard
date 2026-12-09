@@ -6,7 +6,7 @@ void main() {
   group('la barra lateral', () {
     test('las tres secciones, con los lugares y el orden del diseño', () {
       expect(Destinos.deSeccion(SeccionNav.general), [Destino.inicio, Destino.avisos, Destino.despensa]);
-      expect(Destinos.deSeccion(SeccionNav.dinero), [Destino.rentabilidad, Destino.comprasVentas, Destino.gastos, Destino.cierres, Destino.propinas]);
+      expect(Destinos.deSeccion(SeccionNav.dinero), [Destino.rentabilidad, Destino.comprasVentas, Destino.gastos, Destino.cierres, Destino.propinas, Destino.metas]);
       expect(Destinos.deSeccion(SeccionNav.control), [Destino.cortesias, Destino.cancelados]);
     });
 
@@ -36,7 +36,7 @@ void main() {
   group('qué es un reporte', () {
     test('lo de Dinero y de Control; no Inicio, Avisos, Despensa ni lo de la cuenta', () {
       final reportes = Destino.values.where(Destinos.esReporte).toList();
-      expect(reportes, [Destino.rentabilidad, Destino.comprasVentas, Destino.gastos, Destino.cierres, Destino.propinas, Destino.cortesias, Destino.cancelados]);
+      expect(reportes, [Destino.rentabilidad, Destino.comprasVentas, Destino.gastos, Destino.cierres, Destino.propinas, Destino.metas, Destino.cortesias, Destino.cancelados]);
     });
 
     test('las descargas son una acción, no una pantalla', () {
@@ -80,6 +80,7 @@ void main() {
       expect(Destinos.muestraFecha(Destino.avisos), isFalse);
       expect(Destinos.muestraFecha(Destino.notificaciones), isFalse);
       expect(Destinos.muestraFecha(Destino.despensa), isFalse);
+      expect(Destinos.muestraFecha(Destino.metas), isFalse, reason: 'cada meta tiene su propio período');
     });
 
     test('"Configurar avisos" solo en Avisos', () {
@@ -100,6 +101,7 @@ void main() {
       expect(Destinos.buscar('CORTESÍAS'), [Destino.cortesias]);
       expect(Destinos.buscar('  gastos '), [Destino.gastos]);
       expect(Destinos.buscar('notific'), [Destino.notificaciones]);
+      expect(Destinos.buscar('metas'), [Destino.metas]);
     });
 
     test('por cualquier parte del nombre', () {

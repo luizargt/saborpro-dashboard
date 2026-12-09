@@ -65,7 +65,7 @@ void main() {
       }
       for (final d in [
         Destino.inicio, Destino.avisos, Destino.despensa, Destino.rentabilidad, Destino.comprasVentas,
-        Destino.gastos, Destino.cierres, Destino.propinas, Destino.cortesias, Destino.cancelados,
+        Destino.gastos, Destino.cierres, Destino.propinas, Destino.metas, Destino.cortesias, Destino.cancelados,
       ]) {
         expect(find.text(Destinos.nombre(d)), findsOneWidget, reason: Destinos.nombre(d));
       }

@@ -48,7 +48,7 @@ Color _fondoDe(TonoAviso t) => switch (t) {
 
 /// La familia de un aviso en los filtros. Las tres primeras son las del
 /// diseño y siempre se ofrecen; las otras solo si hay alguno.
-enum _Familia { stock, caja, inventario, retiros, gastos, ventas, cortesias, anulaciones, otros }
+enum _Familia { stock, caja, inventario, retiros, gastos, ventas, metas, cortesias, anulaciones, otros }
 
 _Familia _familiaDe(ManagerNotificationType t) => switch (t) {
       ManagerNotificationType.stockBajo => _Familia.stock,
@@ -61,6 +61,9 @@ _Familia _familiaDe(ManagerNotificationType t) => switch (t) {
         _Familia.retiros,
       ManagerNotificationType.gasto => _Familia.gastos,
       ManagerNotificationType.ventasAyer => _Familia.ventas,
+      ManagerNotificationType.metaCumplida ||
+      ManagerNotificationType.metaCerrada =>
+        _Familia.metas,
       ManagerNotificationType.cortesia => _Familia.cortesias,
       ManagerNotificationType.anulacion ||
       ManagerNotificationType.cuentaCancelada =>
@@ -75,6 +78,7 @@ String _nombreDe(_Familia f) => switch (f) {
       _Familia.retiros => 'Retiros',
       _Familia.gastos => 'Gastos',
       _Familia.ventas => 'Ventas',
+      _Familia.metas => 'Metas',
       _Familia.cortesias => 'Cortesías',
       _Familia.anulaciones => 'Anulaciones',
       _Familia.otros => 'Avisos',
@@ -86,7 +90,7 @@ Color _puntoDe(_Familia f) => switch (f) {
       _Familia.caja => _C.gift,
       _Familia.inventario => _C.don,
       _Familia.retiros || _Familia.gastos || _Familia.anulaciones => _C.warn,
-      _Familia.ventas => _C.gift,
+      _Familia.ventas || _Familia.metas => _C.gift,
       _Familia.cortesias || _Familia.otros => _C.accent,
     };
 

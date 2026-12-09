@@ -354,6 +354,29 @@ class AvisoResumen {
           tono: cobrada ? TonoAviso.bad : TonoAviso.warn,
         );
 
+      // Metas de Venta: el servidor manda el porcentaje y lo logrado (con su
+      // moneda si es dinero); quién es la meta va en el título ("— Zona 10").
+      case ManagerNotificationType.metaCumplida:
+      case ManagerNotificationType.metaCerrada:
+        final pct = _dato(n, 'porcentaje');
+        final cumplida = n.tipo == ManagerNotificationType.metaCumplida ||
+            n.title.contains('🏆') ||
+            body.startsWith('Cumplió');
+        final tono = cumplida ? TonoAviso.ok : TonoAviso.warn;
+        if (pct == null) return simple(tono);
+        final monto = _dato(n, 'monto');
+        return AvisoResumen(
+          titulo: n.tipo == ManagerNotificationType.metaCumplida
+              ? 'Meta cumplida'
+              : (cumplida ? 'Meta cumplida al cierre' : 'Cierre de meta'),
+          pildora: PildoraAviso('$pct%', tono),
+          descripcion: _unir([_sucursalDelTitulo(titulo), _queMideLaMeta(body)]),
+          // Solo los montos de dinero (traen su signo); las cuentas y unidades
+          // van en el texto del aviso.
+          monto: monto != null && !RegExp(r'^[0-9]').hasMatch(monto) ? monto : null,
+          tono: tono,
+        );
+
       case ManagerNotificationType.otro:
         return simple(TonoAviso.accent);
     }
@@ -368,6 +391,14 @@ class AvisoResumen {
   /// Las partes que existan, separadas por " · ".
   static String _unir(List<String?> partes) =>
       partes.where((p) => p != null && p.isNotEmpty).join(' · ');
+
+  /// "…de su meta de ticket promedio (…" → "Ticket promedio".
+  static final _reQueMide = RegExp(r'meta de ([^(:]+?)\s*[(:]');
+  static String? _queMideLaMeta(String body) {
+    final q = _reQueMide.firstMatch(body)?.group(1)?.trim();
+    if (q == null || q.isEmpty) return null;
+    return q[0].toUpperCase() + q.substring(1);
+  }
 
   /// "Ventas de ayer — Zona 10" → "Zona 10".
   static final _reSucursalDelTitulo = RegExp(r'— (.+)$');

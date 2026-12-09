@@ -403,6 +403,64 @@ void main() {
     });
   });
 
+  group('metas de venta (plantillas de functions/metas/index.js)', () {
+    test('cumplida: quién, qué mide, el porcentaje y lo logrado', () {
+      final r = AvisoResumen.de(aviso(
+        ManagerNotificationType.metaCumplida,
+        '🎯 Meta cumplida — Beto (Zona 10)',
+        'Llegó a su meta de venta (104%) el 2026-12-05. Todavía quedan 26 día(s) del período.',
+        data: {'meta_id': 'm1', 'periodo': '2026-12', 'porcentaje': '104', 'monto': 'Q31,250.00'},
+      ));
+      expect(r.titulo, 'Meta cumplida');
+      expect(r.pildora!.texto, '104%');
+      expect(r.pildora!.tono, TonoAviso.ok);
+      expect(r.descripcion, 'Beto (Zona 10) · Venta');
+      expect(r.monto, 'Q31,250.00');
+      expect(r.tono, TonoAviso.ok);
+    });
+
+    test('cierre cumplido: verde', () {
+      final r = AvisoResumen.de(aviso(
+        ManagerNotificationType.metaCerrada,
+        '🏆 Cierre de meta — El negocio',
+        'Cumplió su meta de ticket promedio: 101% (2026-11-01 a 2026-11-30).',
+        data: {'porcentaje': '101', 'monto': 'Q92.40'},
+      ));
+      expect(r.titulo, 'Meta cumplida al cierre');
+      expect(r.pildora!.tono, TonoAviso.ok);
+      expect(r.descripcion, 'El negocio · Ticket promedio');
+      expect(r.tono, TonoAviso.ok);
+    });
+
+    test('cierre sin llegar: ámbar; las cuentas no van como monto', () {
+      final r = AvisoResumen.de(aviso(
+        ManagerNotificationType.metaCerrada,
+        '📋 Cierre de meta — Zona 10',
+        'Cerró en 87% de su meta de cuentas (2026-11-30 a 2026-12-06).',
+        data: {'porcentaje': '87', 'monto': '348'},
+      ));
+      expect(r.titulo, 'Cierre de meta');
+      expect(r.pildora!.texto, '87%');
+      expect(r.pildora!.tono, TonoAviso.warn);
+      expect(r.descripcion, 'Zona 10 · Cuentas');
+      expect(r.monto, isNull);
+      expect(r.tono, TonoAviso.warn);
+    });
+
+    test('sin porcentaje en el payload: el texto del servidor tal cual', () {
+      final r = AvisoResumen.de(aviso(ManagerNotificationType.metaCumplida, '🎯 Meta cumplida — Zona 10', 'Llegó a su meta.'));
+      expect(r.crudo, isTrue);
+      expect(r.descripcion, 'Llegó a su meta.');
+    });
+
+    test('los tipos se leen del payload y van en su propio filtro', () {
+      expect(ManagerNotificationType.desde('sales_goal_reached'), ManagerNotificationType.metaCumplida);
+      expect(ManagerNotificationType.desde('sales_goal_closed'), ManagerNotificationType.metaCerrada);
+      expect(ManagerNotificationType.metaCumplida.etiqueta, 'Metas');
+      expect(ManagerNotificationType.metaCerrada.etiqueta, 'Metas');
+    });
+  });
+
   group('piezas', () {
     test('el emoji se quita del título, pero un título solo de emoji se conserva', () {
       expect(AvisoResumen.quitarEmoji('💸 Nuevo gasto registrado'), 'Nuevo gasto registrado');

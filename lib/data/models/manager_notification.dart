@@ -18,6 +18,12 @@ enum ManagerNotificationType {
   cortesia('courtesy_given'),
   anulacion('item_voided'),
   cuentaCancelada('order_cancelled'),
+
+  /// Metas de Venta: una meta llegó a su monto antes de que cierre su período.
+  metaCumplida('sales_goal_reached'),
+
+  /// Metas de Venta: cerró el período de una meta (cumplida o no).
+  metaCerrada('sales_goal_closed'),
   otro('');
 
   final String clave;
@@ -48,6 +54,8 @@ extension ManagerNotificationLook on ManagerNotificationType {
         ManagerNotificationType.cortesia => Icons.card_giftcard_rounded,
         ManagerNotificationType.anulacion => Icons.remove_circle_outline_rounded,
         ManagerNotificationType.cuentaCancelada => Icons.cancel_rounded,
+        ManagerNotificationType.metaCumplida => Icons.flag_rounded,
+        ManagerNotificationType.metaCerrada => Icons.outlined_flag_rounded,
         ManagerNotificationType.otro => Icons.notifications_rounded,
       };
 
@@ -72,6 +80,10 @@ extension ManagerNotificationLook on ManagerNotificationType {
         ManagerNotificationType.anulacion ||
         ManagerNotificationType.cuentaCancelada =>
           const Color(0xFFFBBF24),
+        // Las metas son ventas: en verde.
+        ManagerNotificationType.metaCumplida ||
+        ManagerNotificationType.metaCerrada =>
+          const Color(0xFF34D399),
         ManagerNotificationType.otro => const Color(0xFF7444fd),
       };
 
@@ -91,6 +103,9 @@ extension ManagerNotificationLook on ManagerNotificationType {
         ManagerNotificationType.anulacion ||
         ManagerNotificationType.cuentaCancelada =>
           'Anulaciones',
+        ManagerNotificationType.metaCumplida ||
+        ManagerNotificationType.metaCerrada =>
+          'Metas',
         ManagerNotificationType.otro => 'Avisos',
       };
 }

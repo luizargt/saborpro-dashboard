@@ -1,0 +1,4408 @@
+[
+ {
+  "metrica": "venta",
+  "monto": 30000,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 40000,
+   "avance": 12850,
+   "porcentaje": 32.13,
+   "venta": 12850,
+   "tickets": 227,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 107.39,
+   "esperado_a_la_fecha": 11965.39,
+   "falta": 27150,
+   "necesario_por_dia": 1292.86,
+   "necesario_hoy": 1532.28,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 30000,
+   "avance": 12850,
+   "porcentaje": 42.83,
+   "venta": 12850,
+   "tickets": 227,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 143.19,
+   "esperado_a_la_fecha": 8974.04,
+   "falta": 17150,
+   "necesario_por_dia": 816.67,
+   "necesario_hoy": 967.9,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 55000,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 40000,
+   "avance": 12850,
+   "porcentaje": 32.13,
+   "venta": 12850,
+   "tickets": 227,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 107.39,
+   "esperado_a_la_fecha": 11965.39,
+   "falta": 27150,
+   "necesario_por_dia": 1292.86,
+   "necesario_hoy": 1532.28,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 55000,
+   "avance": 12850,
+   "porcentaje": 23.36,
+   "venta": 12850,
+   "tickets": 227,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 78.1,
+   "esperado_a_la_fecha": 16452.41,
+   "falta": 42150,
+   "necesario_por_dia": 2007.14,
+   "necesario_hoy": 2378.84,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 12000,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 40000,
+   "avance": 12850,
+   "porcentaje": 32.13,
+   "venta": 12850,
+   "tickets": 227,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 107.39,
+   "esperado_a_la_fecha": 11965.39,
+   "falta": 27150,
+   "necesario_por_dia": 1292.86,
+   "necesario_hoy": 1532.28,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 12000,
+   "avance": 12850,
+   "porcentaje": 107.08,
+   "venta": 12850,
+   "tickets": 227,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-10",
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 357.98,
+   "esperado_a_la_fecha": 3589.62,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 3500,
+  "calculado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 9000,
+   "avance": 2787.5,
+   "porcentaje": 30.97,
+   "venta": 2787.5,
+   "tickets": 63,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    }
+   ],
+   "proyeccion": 6504.17,
+   "proyeccion_porcentaje": 72.27,
+   "esperado_a_la_fecha": 3857.14,
+   "falta": 6212.5,
+   "necesario_por_dia": 1553.13,
+   "necesario_hoy": 1553.13,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 3500,
+   "avance": 2787.5,
+   "porcentaje": 79.64,
+   "venta": 2787.5,
+   "tickets": 63,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    }
+   ],
+   "proyeccion": 6504.17,
+   "proyeccion_porcentaje": 185.83,
+   "esperado_a_la_fecha": 1500,
+   "falta": 712.5,
+   "necesario_por_dia": 178.13,
+   "necesario_hoy": 178.13,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 12000,
+  "calculado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 9000,
+   "avance": 2787.5,
+   "porcentaje": 30.97,
+   "venta": 2787.5,
+   "tickets": 63,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    }
+   ],
+   "proyeccion": 6504.17,
+   "proyeccion_porcentaje": 72.27,
+   "esperado_a_la_fecha": 3857.14,
+   "falta": 6212.5,
+   "necesario_por_dia": 1553.13,
+   "necesario_hoy": 1553.13,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 12000,
+   "avance": 2787.5,
+   "porcentaje": 23.23,
+   "venta": 2787.5,
+   "tickets": 63,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    }
+   ],
+   "proyeccion": 6504.17,
+   "proyeccion_porcentaje": 54.2,
+   "esperado_a_la_fecha": 5142.86,
+   "falta": 9212.5,
+   "necesario_por_dia": 2303.13,
+   "necesario_hoy": 2303.13,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "tickets",
+  "monto": 400,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-20",
+   "meta": 700,
+   "avance": 463,
+   "porcentaje": 66.14,
+   "venta": 28950,
+   "tickets": 463,
+   "dias_total": 31,
+   "dias_transcurridos": 20,
+   "dias_restantes": 11,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 22
+    },
+    {
+     "d": "2026-12-17",
+     "v": 23
+    },
+    {
+     "d": "2026-12-18",
+     "v": 24
+    },
+    {
+     "d": "2026-12-19",
+     "v": 25
+    },
+    {
+     "d": "2026-12-20",
+     "v": 26
+    }
+   ],
+   "proyeccion": 710,
+   "proyeccion_porcentaje": 101.43,
+   "esperado_a_la_fecha": 456.48,
+   "falta": 237,
+   "necesario_por_dia": 21.55,
+   "necesario_hoy": 19.19,
+   "fecha_hoy": "2026-12-21",
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-20",
+   "meta": 400,
+   "avance": 463,
+   "porcentaje": 115.75,
+   "venta": 28950,
+   "tickets": 463,
+   "dias_total": 31,
+   "dias_transcurridos": 20,
+   "dias_restantes": 11,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-18",
+   "pesos": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 22
+    },
+    {
+     "d": "2026-12-17",
+     "v": 23
+    },
+    {
+     "d": "2026-12-18",
+     "v": 24
+    },
+    {
+     "d": "2026-12-19",
+     "v": 25
+    },
+    {
+     "d": "2026-12-20",
+     "v": 26
+    }
+   ],
+   "proyeccion": 710,
+   "proyeccion_porcentaje": 177.5,
+   "esperado_a_la_fecha": 260.85,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-21",
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "tickets",
+  "monto": 900,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-20",
+   "meta": 700,
+   "avance": 463,
+   "porcentaje": 66.14,
+   "venta": 28950,
+   "tickets": 463,
+   "dias_total": 31,
+   "dias_transcurridos": 20,
+   "dias_restantes": 11,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 22
+    },
+    {
+     "d": "2026-12-17",
+     "v": 23
+    },
+    {
+     "d": "2026-12-18",
+     "v": 24
+    },
+    {
+     "d": "2026-12-19",
+     "v": 25
+    },
+    {
+     "d": "2026-12-20",
+     "v": 26
+    }
+   ],
+   "proyeccion": 710,
+   "proyeccion_porcentaje": 101.43,
+   "esperado_a_la_fecha": 456.48,
+   "falta": 237,
+   "necesario_por_dia": 21.55,
+   "necesario_hoy": 19.19,
+   "fecha_hoy": "2026-12-21",
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-20",
+   "meta": 900,
+   "avance": 463,
+   "porcentaje": 51.44,
+   "venta": 28950,
+   "tickets": 463,
+   "dias_total": 31,
+   "dias_transcurridos": 20,
+   "dias_restantes": 11,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 22
+    },
+    {
+     "d": "2026-12-17",
+     "v": 23
+    },
+    {
+     "d": "2026-12-18",
+     "v": 24
+    },
+    {
+     "d": "2026-12-19",
+     "v": 25
+    },
+    {
+     "d": "2026-12-20",
+     "v": 26
+    }
+   ],
+   "proyeccion": 710,
+   "proyeccion_porcentaje": 78.89,
+   "esperado_a_la_fecha": 586.9,
+   "falta": 437,
+   "necesario_por_dia": 39.73,
+   "necesario_hoy": 35.38,
+   "fecha_hoy": "2026-12-21",
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "unidades",
+  "monto": 10,
+  "calculado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-11",
+   "meta": 30,
+   "avance": 24,
+   "porcentaje": 80,
+   "venta": 5525,
+   "tickets": 110,
+   "dias_total": 7,
+   "dias_transcurridos": 5,
+   "dias_restantes": 2,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 6
+    },
+    {
+     "d": "2026-12-08",
+     "v": 3
+    },
+    {
+     "d": "2026-12-09",
+     "v": 4
+    },
+    {
+     "d": "2026-12-10",
+     "v": 5
+    },
+    {
+     "d": "2026-12-11",
+     "v": 6
+    }
+   ],
+   "proyeccion": 33.6,
+   "proyeccion_porcentaje": 112,
+   "esperado_a_la_fecha": 21.43,
+   "falta": 6,
+   "necesario_por_dia": 3,
+   "necesario_hoy": 3,
+   "fecha_hoy": "2026-12-12",
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-11",
+   "meta": 10,
+   "avance": 24,
+   "porcentaje": 240,
+   "venta": 5525,
+   "tickets": 110,
+   "dias_total": 7,
+   "dias_transcurridos": 5,
+   "dias_restantes": 2,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-09",
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 6
+    },
+    {
+     "d": "2026-12-08",
+     "v": 3
+    },
+    {
+     "d": "2026-12-09",
+     "v": 4
+    },
+    {
+     "d": "2026-12-10",
+     "v": 5
+    },
+    {
+     "d": "2026-12-11",
+     "v": 6
+    }
+   ],
+   "proyeccion": 33.6,
+   "proyeccion_porcentaje": 336,
+   "esperado_a_la_fecha": 7.14,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-12",
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "unidades",
+  "monto": 50,
+  "calculado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-11",
+   "meta": 30,
+   "avance": 24,
+   "porcentaje": 80,
+   "venta": 5525,
+   "tickets": 110,
+   "dias_total": 7,
+   "dias_transcurridos": 5,
+   "dias_restantes": 2,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 6
+    },
+    {
+     "d": "2026-12-08",
+     "v": 3
+    },
+    {
+     "d": "2026-12-09",
+     "v": 4
+    },
+    {
+     "d": "2026-12-10",
+     "v": 5
+    },
+    {
+     "d": "2026-12-11",
+     "v": 6
+    }
+   ],
+   "proyeccion": 33.6,
+   "proyeccion_porcentaje": 112,
+   "esperado_a_la_fecha": 21.43,
+   "falta": 6,
+   "necesario_por_dia": 3,
+   "necesario_hoy": 3,
+   "fecha_hoy": "2026-12-12",
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-11",
+   "meta": 50,
+   "avance": 24,
+   "porcentaje": 48,
+   "venta": 5525,
+   "tickets": 110,
+   "dias_total": 7,
+   "dias_transcurridos": 5,
+   "dias_restantes": 2,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 6
+    },
+    {
+     "d": "2026-12-08",
+     "v": 3
+    },
+    {
+     "d": "2026-12-09",
+     "v": 4
+    },
+    {
+     "d": "2026-12-10",
+     "v": 5
+    },
+    {
+     "d": "2026-12-11",
+     "v": 6
+    }
+   ],
+   "proyeccion": 33.6,
+   "proyeccion_porcentaje": 67.2,
+   "esperado_a_la_fecha": 35.71,
+   "falta": 26,
+   "necesario_por_dia": 13,
+   "necesario_hoy": 13,
+   "fecha_hoy": "2026-12-12",
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "ticket_promedio",
+  "monto": 40,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-15",
+   "meta": 60,
+   "avance": 60.57,
+   "porcentaje": 100.95,
+   "venta": 20775,
+   "tickets": 343,
+   "dias_total": 31,
+   "dias_transcurridos": 15,
+   "dias_restantes": 16,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 37.5,
+     "t": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 39.77,
+     "t": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 52.72,
+     "t": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 72.92,
+     "t": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 96,
+     "t": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 74.52,
+     "t": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 48.75,
+     "t": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 41.07,
+     "t": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 43.18,
+     "t": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 47.83,
+     "t": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 68.23,
+     "t": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 99,
+     "t": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 77.4,
+     "t": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 52.5,
+     "t": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 35.71,
+     "t": 21
+    }
+   ],
+   "proyeccion": 60.57,
+   "proyeccion_porcentaje": 100.95,
+   "esperado_a_la_fecha": 60,
+   "falta": 0,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-15",
+   "meta": 40,
+   "avance": 60.57,
+   "porcentaje": 151.42,
+   "venta": 20775,
+   "tickets": 343,
+   "dias_total": 31,
+   "dias_transcurridos": 15,
+   "dias_restantes": 16,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 37.5,
+     "t": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 39.77,
+     "t": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 52.72,
+     "t": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 72.92,
+     "t": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 96,
+     "t": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 74.52,
+     "t": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 48.75,
+     "t": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 41.07,
+     "t": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 43.18,
+     "t": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 47.83,
+     "t": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 68.23,
+     "t": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 99,
+     "t": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 77.4,
+     "t": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 52.5,
+     "t": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 35.71,
+     "t": 21
+    }
+   ],
+   "proyeccion": 60.57,
+   "proyeccion_porcentaje": 151.43,
+   "esperado_a_la_fecha": 40,
+   "falta": 0,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "ticket_promedio",
+  "monto": 75,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-15",
+   "meta": 60,
+   "avance": 60.57,
+   "porcentaje": 100.95,
+   "venta": 20775,
+   "tickets": 343,
+   "dias_total": 31,
+   "dias_transcurridos": 15,
+   "dias_restantes": 16,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 37.5,
+     "t": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 39.77,
+     "t": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 52.72,
+     "t": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 72.92,
+     "t": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 96,
+     "t": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 74.52,
+     "t": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 48.75,
+     "t": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 41.07,
+     "t": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 43.18,
+     "t": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 47.83,
+     "t": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 68.23,
+     "t": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 99,
+     "t": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 77.4,
+     "t": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 52.5,
+     "t": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 35.71,
+     "t": 21
+    }
+   ],
+   "proyeccion": 60.57,
+   "proyeccion_porcentaje": 100.95,
+   "esperado_a_la_fecha": 60,
+   "falta": 0,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": null
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-15",
+   "meta": 75,
+   "avance": 60.57,
+   "porcentaje": 80.76,
+   "venta": 20775,
+   "tickets": 343,
+   "dias_total": 31,
+   "dias_transcurridos": 15,
+   "dias_restantes": 16,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 37.5,
+     "t": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 39.77,
+     "t": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 52.72,
+     "t": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 72.92,
+     "t": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 96,
+     "t": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 74.52,
+     "t": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 48.75,
+     "t": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 41.07,
+     "t": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 43.18,
+     "t": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 47.83,
+     "t": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 68.23,
+     "t": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 99,
+     "t": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 77.4,
+     "t": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 52.5,
+     "t": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 35.71,
+     "t": 21
+    }
+   ],
+   "proyeccion": 60.57,
+   "proyeccion_porcentaje": 80.76,
+   "esperado_a_la_fecha": 75,
+   "falta": 14.43,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": null
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 30000,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": true,
+   "calculado_hasta": "2026-12-31",
+   "meta": 40000,
+   "avance": 42737.5,
+   "porcentaje": 106.84,
+   "venta": 42737.5,
+   "tickets": 710,
+   "dias_total": 31,
+   "dias_transcurridos": 31,
+   "dias_restantes": 0,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-29",
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 1637.5
+    },
+    {
+     "d": "2026-12-12",
+     "v": 2475
+    },
+    {
+     "d": "2026-12-13",
+     "v": 2012.5
+    },
+    {
+     "d": "2026-12-14",
+     "v": 1050
+    },
+    {
+     "d": "2026-12-15",
+     "v": 750
+    },
+    {
+     "d": "2026-12-16",
+     "v": 837.5
+    },
+    {
+     "d": "2026-12-17",
+     "v": 1175
+    },
+    {
+     "d": "2026-12-18",
+     "v": 1712.5
+    },
+    {
+     "d": "2026-12-19",
+     "v": 2550
+    },
+    {
+     "d": "2026-12-20",
+     "v": 1900
+    },
+    {
+     "d": "2026-12-21",
+     "v": 937.5
+    },
+    {
+     "d": "2026-12-22",
+     "v": 825
+    },
+    {
+     "d": "2026-12-23",
+     "v": 912.5
+    },
+    {
+     "d": "2026-12-24",
+     "v": 1250
+    },
+    {
+     "d": "2026-12-25",
+     "v": 1600
+    },
+    {
+     "d": "2026-12-26",
+     "v": 2437.5
+    },
+    {
+     "d": "2026-12-27",
+     "v": 1975
+    },
+    {
+     "d": "2026-12-28",
+     "v": 1012.5
+    },
+    {
+     "d": "2026-12-29",
+     "v": 900
+    },
+    {
+     "d": "2026-12-30",
+     "v": 800
+    },
+    {
+     "d": "2026-12-31",
+     "v": 1137.5
+    }
+   ],
+   "proyeccion": 42737.5,
+   "proyeccion_porcentaje": 106.84,
+   "esperado_a_la_fecha": 40000,
+   "falta": 0,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": null,
+   "resultado": "cumplida"
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": true,
+   "calculado_hasta": "2026-12-31",
+   "meta": 30000,
+   "avance": 42737.5,
+   "porcentaje": 142.46,
+   "venta": 42737.5,
+   "tickets": 710,
+   "dias_total": 31,
+   "dias_transcurridos": 31,
+   "dias_restantes": 0,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-22",
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 1637.5
+    },
+    {
+     "d": "2026-12-12",
+     "v": 2475
+    },
+    {
+     "d": "2026-12-13",
+     "v": 2012.5
+    },
+    {
+     "d": "2026-12-14",
+     "v": 1050
+    },
+    {
+     "d": "2026-12-15",
+     "v": 750
+    },
+    {
+     "d": "2026-12-16",
+     "v": 837.5
+    },
+    {
+     "d": "2026-12-17",
+     "v": 1175
+    },
+    {
+     "d": "2026-12-18",
+     "v": 1712.5
+    },
+    {
+     "d": "2026-12-19",
+     "v": 2550
+    },
+    {
+     "d": "2026-12-20",
+     "v": 1900
+    },
+    {
+     "d": "2026-12-21",
+     "v": 937.5
+    },
+    {
+     "d": "2026-12-22",
+     "v": 825
+    },
+    {
+     "d": "2026-12-23",
+     "v": 912.5
+    },
+    {
+     "d": "2026-12-24",
+     "v": 1250
+    },
+    {
+     "d": "2026-12-25",
+     "v": 1600
+    },
+    {
+     "d": "2026-12-26",
+     "v": 2437.5
+    },
+    {
+     "d": "2026-12-27",
+     "v": 1975
+    },
+    {
+     "d": "2026-12-28",
+     "v": 1012.5
+    },
+    {
+     "d": "2026-12-29",
+     "v": 900
+    },
+    {
+     "d": "2026-12-30",
+     "v": 800
+    },
+    {
+     "d": "2026-12-31",
+     "v": 1137.5
+    }
+   ],
+   "proyeccion": 42737.5,
+   "proyeccion_porcentaje": 142.46,
+   "esperado_a_la_fecha": 30000,
+   "falta": 0,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": null,
+   "resultado": "cumplida"
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 30000,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 40000,
+   "avance": 13505,
+   "porcentaje": 33.76,
+   "venta": 13505,
+   "tickets": 237,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 655
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 107.39,
+   "esperado_a_la_fecha": 11965.39,
+   "falta": 26495,
+   "necesario_por_dia": 1261.67,
+   "necesario_hoy": 877.28,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 655
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 30000,
+   "avance": 13505,
+   "porcentaje": 45.02,
+   "venta": 13505,
+   "tickets": 237,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 655
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 143.19,
+   "esperado_a_la_fecha": 8974.04,
+   "falta": 16495,
+   "necesario_por_dia": 785.48,
+   "necesario_hoy": 312.9,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 655
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 55000,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 40000,
+   "avance": 13505,
+   "porcentaje": 33.76,
+   "venta": 13505,
+   "tickets": 237,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 655
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 107.39,
+   "esperado_a_la_fecha": 11965.39,
+   "falta": 26495,
+   "necesario_por_dia": 1261.67,
+   "necesario_hoy": 877.28,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 655
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 55000,
+   "avance": 13505,
+   "porcentaje": 24.55,
+   "venta": 13505,
+   "tickets": 237,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 655
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 78.1,
+   "esperado_a_la_fecha": 16452.41,
+   "falta": 41495,
+   "necesario_por_dia": 1975.95,
+   "necesario_hoy": 1723.84,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 655
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 12000,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 40000,
+   "avance": 13505,
+   "porcentaje": 33.76,
+   "venta": 13505,
+   "tickets": 237,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 655
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 107.39,
+   "esperado_a_la_fecha": 11965.39,
+   "falta": 26495,
+   "necesario_por_dia": 1261.67,
+   "necesario_hoy": 877.28,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 655
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 12000,
+   "avance": 13505,
+   "porcentaje": 112.54,
+   "venta": 13505,
+   "tickets": 237,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-10",
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 655
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 357.98,
+   "esperado_a_la_fecha": 3589.62,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 655
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 9000,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 40000,
+   "avance": 13505,
+   "porcentaje": 33.76,
+   "venta": 13505,
+   "tickets": 237,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 655
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 107.39,
+   "esperado_a_la_fecha": 11965.39,
+   "falta": 26495,
+   "necesario_por_dia": 1261.67,
+   "necesario_hoy": 877.28,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 655
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 9000,
+   "avance": 13505,
+   "porcentaje": 150.06,
+   "venta": 13505,
+   "tickets": 237,
+   "dias_total": 31,
+   "dias_transcurridos": 10,
+   "dias_restantes": 21,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-07",
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 787.5
+    },
+    {
+     "d": "2026-12-02",
+     "v": 875
+    },
+    {
+     "d": "2026-12-03",
+     "v": 1212.5
+    },
+    {
+     "d": "2026-12-04",
+     "v": 1750
+    },
+    {
+     "d": "2026-12-05",
+     "v": 2400
+    },
+    {
+     "d": "2026-12-06",
+     "v": 1937.5
+    },
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1100
+    },
+    {
+     "d": "2026-12-11",
+     "v": 655
+    }
+   ],
+   "proyeccion": 42957.23,
+   "proyeccion_porcentaje": 477.3,
+   "esperado_a_la_fecha": 2692.21,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 655
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 3500,
+  "calculado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 9000,
+   "avance": 4437.5,
+   "porcentaje": 49.31,
+   "venta": 4437.5,
+   "tickets": 98,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1650
+    }
+   ],
+   "proyeccion": 7225,
+   "proyeccion_porcentaje": 80.28,
+   "esperado_a_la_fecha": 3857.14,
+   "falta": 4562.5,
+   "necesario_por_dia": 1140.63,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": 1650
+  },
+  "esperado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 3500,
+   "avance": 4437.5,
+   "porcentaje": 126.79,
+   "venta": 4437.5,
+   "tickets": 98,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-10",
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1650
+    }
+   ],
+   "proyeccion": 7225,
+   "proyeccion_porcentaje": 206.43,
+   "esperado_a_la_fecha": 1500,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": 1650
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 12000,
+  "calculado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 9000,
+   "avance": 4437.5,
+   "porcentaje": 49.31,
+   "venta": 4437.5,
+   "tickets": 98,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1650
+    }
+   ],
+   "proyeccion": 7225,
+   "proyeccion_porcentaje": 80.28,
+   "esperado_a_la_fecha": 3857.14,
+   "falta": 4562.5,
+   "necesario_por_dia": 1140.63,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": 1650
+  },
+  "esperado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 12000,
+   "avance": 4437.5,
+   "porcentaje": 36.98,
+   "venta": 4437.5,
+   "tickets": 98,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1650
+    }
+   ],
+   "proyeccion": 7225,
+   "proyeccion_porcentaje": 60.21,
+   "esperado_a_la_fecha": 5142.86,
+   "falta": 7562.5,
+   "necesario_por_dia": 1890.63,
+   "necesario_hoy": 653.13,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": 1650
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 5000,
+  "calculado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 9000,
+   "avance": 4437.5,
+   "porcentaje": 49.31,
+   "venta": 4437.5,
+   "tickets": 98,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1650
+    }
+   ],
+   "proyeccion": 7225,
+   "proyeccion_porcentaje": 80.28,
+   "esperado_a_la_fecha": 3857.14,
+   "falta": 4562.5,
+   "necesario_por_dia": 1140.63,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": 1650
+  },
+  "esperado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-09",
+   "meta": 5000,
+   "avance": 4437.5,
+   "porcentaje": 88.75,
+   "venta": 4437.5,
+   "tickets": 98,
+   "dias_total": 7,
+   "dias_transcurridos": 3,
+   "dias_restantes": 4,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 975
+    },
+    {
+     "d": "2026-12-08",
+     "v": 862.5
+    },
+    {
+     "d": "2026-12-09",
+     "v": 950
+    },
+    {
+     "d": "2026-12-10",
+     "v": 1650
+    }
+   ],
+   "proyeccion": 7225,
+   "proyeccion_porcentaje": 144.5,
+   "esperado_a_la_fecha": 2142.86,
+   "falta": 562.5,
+   "necesario_por_dia": 140.63,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-10",
+   "hoy_valor": 1650
+  }
+ },
+ {
+  "metrica": "tickets",
+  "monto": 400,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-20",
+   "meta": 700,
+   "avance": 473,
+   "porcentaje": 67.57,
+   "venta": 29418.75,
+   "tickets": 473,
+   "dias_total": 31,
+   "dias_transcurridos": 20,
+   "dias_restantes": 11,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 22
+    },
+    {
+     "d": "2026-12-17",
+     "v": 23
+    },
+    {
+     "d": "2026-12-18",
+     "v": 24
+    },
+    {
+     "d": "2026-12-19",
+     "v": 25
+    },
+    {
+     "d": "2026-12-20",
+     "v": 26
+    },
+    {
+     "d": "2026-12-21",
+     "v": 10
+    }
+   ],
+   "proyeccion": 710,
+   "proyeccion_porcentaje": 101.43,
+   "esperado_a_la_fecha": 456.48,
+   "falta": 227,
+   "necesario_por_dia": 20.64,
+   "necesario_hoy": 9.19,
+   "fecha_hoy": "2026-12-21",
+   "hoy_valor": 10
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-20",
+   "meta": 400,
+   "avance": 473,
+   "porcentaje": 118.25,
+   "venta": 29418.75,
+   "tickets": 473,
+   "dias_total": 31,
+   "dias_transcurridos": 20,
+   "dias_restantes": 11,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-18",
+   "pesos": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 22
+    },
+    {
+     "d": "2026-12-17",
+     "v": 23
+    },
+    {
+     "d": "2026-12-18",
+     "v": 24
+    },
+    {
+     "d": "2026-12-19",
+     "v": 25
+    },
+    {
+     "d": "2026-12-20",
+     "v": 26
+    },
+    {
+     "d": "2026-12-21",
+     "v": 10
+    }
+   ],
+   "proyeccion": 710,
+   "proyeccion_porcentaje": 177.5,
+   "esperado_a_la_fecha": 260.85,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-21",
+   "hoy_valor": 10
+  }
+ },
+ {
+  "metrica": "tickets",
+  "monto": 900,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-20",
+   "meta": 700,
+   "avance": 473,
+   "porcentaje": 67.57,
+   "venta": 29418.75,
+   "tickets": 473,
+   "dias_total": 31,
+   "dias_transcurridos": 20,
+   "dias_restantes": 11,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 22
+    },
+    {
+     "d": "2026-12-17",
+     "v": 23
+    },
+    {
+     "d": "2026-12-18",
+     "v": 24
+    },
+    {
+     "d": "2026-12-19",
+     "v": 25
+    },
+    {
+     "d": "2026-12-20",
+     "v": 26
+    },
+    {
+     "d": "2026-12-21",
+     "v": 10
+    }
+   ],
+   "proyeccion": 710,
+   "proyeccion_porcentaje": 101.43,
+   "esperado_a_la_fecha": 456.48,
+   "falta": 227,
+   "necesario_por_dia": 20.64,
+   "necesario_hoy": 9.19,
+   "fecha_hoy": "2026-12-21",
+   "hoy_valor": 10
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-20",
+   "meta": 900,
+   "avance": 473,
+   "porcentaje": 52.56,
+   "venta": 29418.75,
+   "tickets": 473,
+   "dias_total": 31,
+   "dias_transcurridos": 20,
+   "dias_restantes": 11,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 22
+    },
+    {
+     "d": "2026-12-17",
+     "v": 23
+    },
+    {
+     "d": "2026-12-18",
+     "v": 24
+    },
+    {
+     "d": "2026-12-19",
+     "v": 25
+    },
+    {
+     "d": "2026-12-20",
+     "v": 26
+    },
+    {
+     "d": "2026-12-21",
+     "v": 10
+    }
+   ],
+   "proyeccion": 710,
+   "proyeccion_porcentaje": 78.89,
+   "esperado_a_la_fecha": 586.9,
+   "falta": 427,
+   "necesario_por_dia": 38.82,
+   "necesario_hoy": 25.38,
+   "fecha_hoy": "2026-12-21",
+   "hoy_valor": 10
+  }
+ },
+ {
+  "metrica": "unidades",
+  "monto": 10,
+  "calculado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-11",
+   "meta": 30,
+   "avance": 30,
+   "porcentaje": 100,
+   "venta": 10475,
+   "tickets": 160,
+   "dias_total": 7,
+   "dias_transcurridos": 5,
+   "dias_restantes": 2,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-12",
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 6
+    },
+    {
+     "d": "2026-12-08",
+     "v": 3
+    },
+    {
+     "d": "2026-12-09",
+     "v": 4
+    },
+    {
+     "d": "2026-12-10",
+     "v": 5
+    },
+    {
+     "d": "2026-12-11",
+     "v": 6
+    },
+    {
+     "d": "2026-12-12",
+     "v": 6
+    }
+   ],
+   "proyeccion": 34.8,
+   "proyeccion_porcentaje": 116,
+   "esperado_a_la_fecha": 21.43,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-12",
+   "hoy_valor": 6
+  },
+  "esperado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-11",
+   "meta": 10,
+   "avance": 30,
+   "porcentaje": 300,
+   "venta": 10475,
+   "tickets": 160,
+   "dias_total": 7,
+   "dias_transcurridos": 5,
+   "dias_restantes": 2,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-09",
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 6
+    },
+    {
+     "d": "2026-12-08",
+     "v": 3
+    },
+    {
+     "d": "2026-12-09",
+     "v": 4
+    },
+    {
+     "d": "2026-12-10",
+     "v": 5
+    },
+    {
+     "d": "2026-12-11",
+     "v": 6
+    },
+    {
+     "d": "2026-12-12",
+     "v": 6
+    }
+   ],
+   "proyeccion": 34.8,
+   "proyeccion_porcentaje": 348,
+   "esperado_a_la_fecha": 7.14,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-12",
+   "hoy_valor": 6
+  }
+ },
+ {
+  "metrica": "unidades",
+  "monto": 50,
+  "calculado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-11",
+   "meta": 30,
+   "avance": 30,
+   "porcentaje": 100,
+   "venta": 10475,
+   "tickets": 160,
+   "dias_total": 7,
+   "dias_transcurridos": 5,
+   "dias_restantes": 2,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-12",
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 6
+    },
+    {
+     "d": "2026-12-08",
+     "v": 3
+    },
+    {
+     "d": "2026-12-09",
+     "v": 4
+    },
+    {
+     "d": "2026-12-10",
+     "v": 5
+    },
+    {
+     "d": "2026-12-11",
+     "v": 6
+    },
+    {
+     "d": "2026-12-12",
+     "v": 6
+    }
+   ],
+   "proyeccion": 34.8,
+   "proyeccion_porcentaje": 116,
+   "esperado_a_la_fecha": 21.43,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-12",
+   "hoy_valor": 6
+  },
+  "esperado": {
+   "periodo_key": "S2026-12-07",
+   "inicio": "2026-12-07",
+   "fin": "2026-12-13",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-11",
+   "meta": 50,
+   "avance": 30,
+   "porcentaje": 60,
+   "venta": 10475,
+   "tickets": 160,
+   "dias_total": 7,
+   "dias_transcurridos": 5,
+   "dias_restantes": 2,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-07",
+     "v": 6
+    },
+    {
+     "d": "2026-12-08",
+     "v": 3
+    },
+    {
+     "d": "2026-12-09",
+     "v": 4
+    },
+    {
+     "d": "2026-12-10",
+     "v": 5
+    },
+    {
+     "d": "2026-12-11",
+     "v": 6
+    },
+    {
+     "d": "2026-12-12",
+     "v": 6
+    }
+   ],
+   "proyeccion": 34.8,
+   "proyeccion_porcentaje": 69.6,
+   "esperado_a_la_fecha": 35.71,
+   "falta": 20,
+   "necesario_por_dia": 10,
+   "necesario_hoy": 7,
+   "fecha_hoy": "2026-12-12",
+   "hoy_valor": 6
+  }
+ },
+ {
+  "metrica": "ticket_promedio",
+  "monto": 40,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-15",
+   "meta": 60,
+   "avance": 59.21,
+   "porcentaje": 98.69,
+   "venta": 21612.5,
+   "tickets": 365,
+   "dias_total": 31,
+   "dias_transcurridos": 15,
+   "dias_restantes": 16,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 37.5,
+     "t": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 39.77,
+     "t": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 52.72,
+     "t": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 72.92,
+     "t": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 96,
+     "t": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 74.52,
+     "t": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 48.75,
+     "t": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 41.07,
+     "t": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 43.18,
+     "t": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 47.83,
+     "t": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 68.23,
+     "t": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 99,
+     "t": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 77.4,
+     "t": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 52.5,
+     "t": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 35.71,
+     "t": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 38.07,
+     "t": 22
+    }
+   ],
+   "proyeccion": 59.21,
+   "proyeccion_porcentaje": 98.68,
+   "esperado_a_la_fecha": 60,
+   "falta": 0.79,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": 38.07
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-15",
+   "meta": 40,
+   "avance": 59.21,
+   "porcentaje": 148.03,
+   "venta": 21612.5,
+   "tickets": 365,
+   "dias_total": 31,
+   "dias_transcurridos": 15,
+   "dias_restantes": 16,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 37.5,
+     "t": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 39.77,
+     "t": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 52.72,
+     "t": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 72.92,
+     "t": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 96,
+     "t": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 74.52,
+     "t": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 48.75,
+     "t": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 41.07,
+     "t": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 43.18,
+     "t": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 47.83,
+     "t": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 68.23,
+     "t": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 99,
+     "t": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 77.4,
+     "t": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 52.5,
+     "t": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 35.71,
+     "t": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 38.07,
+     "t": 22
+    }
+   ],
+   "proyeccion": 59.21,
+   "proyeccion_porcentaje": 148.03,
+   "esperado_a_la_fecha": 40,
+   "falta": 0,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": 38.07
+  }
+ },
+ {
+  "metrica": "ticket_promedio",
+  "monto": 75,
+  "calculado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-15",
+   "meta": 60,
+   "avance": 59.21,
+   "porcentaje": 98.69,
+   "venta": 21612.5,
+   "tickets": 365,
+   "dias_total": 31,
+   "dias_transcurridos": 15,
+   "dias_restantes": 16,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 37.5,
+     "t": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 39.77,
+     "t": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 52.72,
+     "t": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 72.92,
+     "t": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 96,
+     "t": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 74.52,
+     "t": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 48.75,
+     "t": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 41.07,
+     "t": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 43.18,
+     "t": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 47.83,
+     "t": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 68.23,
+     "t": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 99,
+     "t": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 77.4,
+     "t": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 52.5,
+     "t": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 35.71,
+     "t": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 38.07,
+     "t": 22
+    }
+   ],
+   "proyeccion": 59.21,
+   "proyeccion_porcentaje": 98.68,
+   "esperado_a_la_fecha": 60,
+   "falta": 0.79,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": 38.07
+  },
+  "esperado": {
+   "periodo_key": "2026-12",
+   "inicio": "2026-12-01",
+   "fin": "2026-12-31",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-15",
+   "meta": 75,
+   "avance": 59.21,
+   "porcentaje": 78.95,
+   "venta": 21612.5,
+   "tickets": 365,
+   "dias_total": 31,
+   "dias_transcurridos": 15,
+   "dias_restantes": 16,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": null,
+   "pesos_fuente": "parejo",
+   "serie": [
+    {
+     "d": "2026-12-01",
+     "v": 37.5,
+     "t": 21
+    },
+    {
+     "d": "2026-12-02",
+     "v": 39.77,
+     "t": 22
+    },
+    {
+     "d": "2026-12-03",
+     "v": 52.72,
+     "t": 23
+    },
+    {
+     "d": "2026-12-04",
+     "v": 72.92,
+     "t": 24
+    },
+    {
+     "d": "2026-12-05",
+     "v": 96,
+     "t": 25
+    },
+    {
+     "d": "2026-12-06",
+     "v": 74.52,
+     "t": 26
+    },
+    {
+     "d": "2026-12-07",
+     "v": 48.75,
+     "t": 20
+    },
+    {
+     "d": "2026-12-08",
+     "v": 41.07,
+     "t": 21
+    },
+    {
+     "d": "2026-12-09",
+     "v": 43.18,
+     "t": 22
+    },
+    {
+     "d": "2026-12-10",
+     "v": 47.83,
+     "t": 23
+    },
+    {
+     "d": "2026-12-11",
+     "v": 68.23,
+     "t": 24
+    },
+    {
+     "d": "2026-12-12",
+     "v": 99,
+     "t": 25
+    },
+    {
+     "d": "2026-12-13",
+     "v": 77.4,
+     "t": 26
+    },
+    {
+     "d": "2026-12-14",
+     "v": 52.5,
+     "t": 20
+    },
+    {
+     "d": "2026-12-15",
+     "v": 35.71,
+     "t": 21
+    },
+    {
+     "d": "2026-12-16",
+     "v": 38.07,
+     "t": 22
+    }
+   ],
+   "proyeccion": 59.21,
+   "proyeccion_porcentaje": 78.95,
+   "esperado_a_la_fecha": 75,
+   "falta": 15.79,
+   "necesario_por_dia": null,
+   "necesario_hoy": null,
+   "fecha_hoy": null,
+   "hoy_valor": 38.07
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 500,
+  "calculado": {
+   "periodo_key": "2026-12-11",
+   "inicio": "2026-12-11",
+   "fin": "2026-12-11",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 1500,
+   "avance": 982.5,
+   "porcentaje": 65.5,
+   "venta": 982.5,
+   "tickets": 14,
+   "dias_total": 1,
+   "dias_transcurridos": 0,
+   "dias_restantes": 1,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-11",
+     "v": 982.5
+    }
+   ],
+   "proyeccion": 1600,
+   "proyeccion_porcentaje": 106.67,
+   "esperado_a_la_fecha": 0,
+   "falta": 517.5,
+   "necesario_por_dia": 517.5,
+   "necesario_hoy": 517.5,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 982.5
+  },
+  "esperado": {
+   "periodo_key": "2026-12-11",
+   "inicio": "2026-12-11",
+   "fin": "2026-12-11",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 500,
+   "avance": 982.5,
+   "porcentaje": 196.5,
+   "venta": 982.5,
+   "tickets": 14,
+   "dias_total": 1,
+   "dias_transcurridos": 0,
+   "dias_restantes": 1,
+   "dias_sin_datos": 0,
+   "cumplida": true,
+   "cumplida_el": "2026-12-11",
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-11",
+     "v": 982.5
+    }
+   ],
+   "proyeccion": 1600,
+   "proyeccion_porcentaje": 320,
+   "esperado_a_la_fecha": 0,
+   "falta": 0,
+   "necesario_por_dia": 0,
+   "necesario_hoy": 0,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 982.5
+  }
+ },
+ {
+  "metrica": "venta",
+  "monto": 3000,
+  "calculado": {
+   "periodo_key": "2026-12-11",
+   "inicio": "2026-12-11",
+   "fin": "2026-12-11",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 1500,
+   "avance": 982.5,
+   "porcentaje": 65.5,
+   "venta": 982.5,
+   "tickets": 14,
+   "dias_total": 1,
+   "dias_transcurridos": 0,
+   "dias_restantes": 1,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-11",
+     "v": 982.5
+    }
+   ],
+   "proyeccion": 1600,
+   "proyeccion_porcentaje": 106.67,
+   "esperado_a_la_fecha": 0,
+   "falta": 517.5,
+   "necesario_por_dia": 517.5,
+   "necesario_hoy": 517.5,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 982.5
+  },
+  "esperado": {
+   "periodo_key": "2026-12-11",
+   "inicio": "2026-12-11",
+   "fin": "2026-12-11",
+   "cerrada": false,
+   "calculado_hasta": "2026-12-10",
+   "meta": 3000,
+   "avance": 982.5,
+   "porcentaje": 32.75,
+   "venta": 982.5,
+   "tickets": 14,
+   "dias_total": 1,
+   "dias_transcurridos": 0,
+   "dias_restantes": 1,
+   "dias_sin_datos": 0,
+   "cumplida": false,
+   "cumplida_el": null,
+   "pesos": [
+    900,
+    750,
+    800,
+    1100,
+    1600,
+    2400,
+    1900
+   ],
+   "pesos_fuente": "propia",
+   "serie": [
+    {
+     "d": "2026-12-11",
+     "v": 982.5
+    }
+   ],
+   "proyeccion": 1600,
+   "proyeccion_porcentaje": 53.33,
+   "esperado_a_la_fecha": 0,
+   "falta": 2017.5,
+   "necesario_por_dia": 2017.5,
+   "necesario_hoy": 2017.5,
+   "fecha_hoy": "2026-12-11",
+   "hoy_valor": 982.5
+  }
+ }
+]

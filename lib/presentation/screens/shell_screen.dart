@@ -29,6 +29,7 @@ import '../widgets/inicio_ui.dart' show InicioColores, InicioSegmentos, inicioTe
 import '../../data/models/despensa_data.dart';
 import '../../core/theme/tema_manager.dart';
 import '../../presentation/screens/dashboard/cortesias_screen.dart';
+import '../../presentation/screens/dashboard/metas_venta_screen.dart';
 import '../../presentation/screens/dashboard/propinas_screen.dart';
 import '../../presentation/screens/reports/cancelled_orders_report_screen.dart';
 import '../../presentation/screens/reports/cash_closures_report_screen.dart';
@@ -44,6 +45,7 @@ import '../widgets/dialogo_descargas.dart';
 import '../widgets/encabezado_movil.dart';
 import '../widgets/encabezado_pagina.dart';
 import '../widgets/menu_cuenta.dart';
+import '../widgets/metas_venta_view.dart' show mostrarAyudaMetas;
 import '../widgets/paleta_de_comandos.dart';
 
 class AppShell extends StatefulWidget {
@@ -870,6 +872,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       Destino.gastos => const ExpensesReportScreen(),
       Destino.cierres => const CashClosuresReportScreen(),
       Destino.propinas => const PropinasScreen(),
+      Destino.metas => const MetasVentaScreen(),
       Destino.cortesias => const CortesiasScreen(),
       Destino.cancelados => const CancelledOrdersReportScreen(),
       Destino.notificaciones => const NotificationSettingsScreen(),
@@ -885,6 +888,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   List<Widget> _acciones({required bool telefono}) => [
         if (Destinos.muestraConfigurarAvisos(_destino))
           BotonEncabezado(icono: Icons.tune_rounded, ayuda: 'Configurar avisos', texto: 'Configurar avisos', onTap: () => _ir(Destino.notificaciones)),
+        if (_destino == Destino.metas)
+          BotonEncabezado(icono: Icons.help_outline_rounded, ayuda: '¿Cómo funcionan las metas?', onTap: () => mostrarAyudaMetas(context)),
         BotonEncabezado(icono: Icons.file_download_outlined, ayuda: 'Descargar reportes', onTap: _abrirDescargas),
         if (Destinos.muestraFecha(_destino))
           ConstrainedBox(constraints: BoxConstraints(maxWidth: telefono ? 140 : 260), child: const DateSelectorChip()),
