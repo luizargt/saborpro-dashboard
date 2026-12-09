@@ -17,10 +17,14 @@ const _t = inicioTexto;
 /// que quede claro qué entra y qué no).
 const kQueCuentaMetas = '$kQueCuentaParaLaMeta $kCuandoSeCalcula';
 
-/// El aviso cuando el negocio no tiene el complemento.
-/// El dueño (2026-12-07): la vista sale siempre y, sin el complemento, dice
-/// dónde se activa.
-const kSinComplementoMetas = 'Activa esta función en Sabor Suite: Más → Complementos → Metas de Venta.';
+/// El aviso cuando el negocio no tiene el complemento. El dueño (2026-12-07/08):
+/// la vista sale siempre y, sin el complemento, invita a ponerse una meta y dice
+/// dónde se activa (su diseño, con estos textos).
+const kSinComplementoTitulo = 'Ponle una meta\na tu negocio';
+const kSinComplementoTexto = 'Sabor te dice cada día cuánto vender para llegar a tu meta del mes.';
+const kSinComplementoDonde = 'Actívalo en Sabor Suite';
+const kSinComplementoRuta = ['Más', 'Complementos', 'Metas de Venta'];
+const kSinComplementoPago = 'Complemento de pago';
 
 Color _colorDe(FilaMeta f) => _colorDeEstado(f.estado, f.vigente);
 
@@ -86,7 +90,7 @@ class MetasVentaBody extends StatelessWidget {
     final s = secciones;
 
     if (!complementoActivo) {
-      hijos.add(const _Vacio(icono: Icons.flag_outlined, titulo: 'Metas de Venta', texto: kSinComplementoMetas));
+      hijos.add(const _SinComplemento());
     } else if (s.vacia) {
       // Sin botón para crear: las metas se ponen en el POS.
       hijos.add(_Vacio(
@@ -241,6 +245,73 @@ class _Vacio extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// Sin el complemento: invita a ponerse una meta y dice dónde se activa en
+/// Sabor Suite (Más → Complementos → Metas de Venta). Sin botón: se activa en
+/// el POS, no aquí.
+class _SinComplemento extends StatelessWidget {
+  const _SinComplemento();
+
+  @override
+  Widget build(BuildContext context) {
+    final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
+    Widget paso(String texto) => Container(
+          padding: EdgeInsets.symmetric(horizontal: telefono ? 10 : 12, vertical: 6),
+          decoration: BoxDecoration(color: _C.tint, borderRadius: BorderRadius.circular(999)),
+          child: Text(texto, maxLines: 1, style: _t(13, FontWeight.w700, _C.accent)),
+        );
+    final flecha = Padding(
+      padding: EdgeInsets.symmetric(horizontal: telefono ? 4 : 6),
+      child: Icon(Icons.arrow_forward_rounded, size: 14, color: _C.muted),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Container(
+        padding: EdgeInsets.fromLTRB(telefono ? 18 : 28, telefono ? 36 : 46, telefono ? 18 : 28, telefono ? 34 : 46),
+        decoration: BoxDecoration(
+          color: _C.card,
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(color: _C.line),
+        ),
+        child: Column(
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(color: _C.tint, borderRadius: BorderRadius.circular(16)),
+              child: Icon(Icons.outlined_flag_rounded, color: _C.accent, size: 24),
+            ),
+            const SizedBox(height: 18),
+            Text(kSinComplementoTitulo, textAlign: TextAlign.center, style: _t(telefono ? 21 : 23, FontWeight.w700, _C.ink, height: 1.2)),
+            const SizedBox(height: 10),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 320),
+              child: Text(kSinComplementoTexto, textAlign: TextAlign.center, style: _t(14, FontWeight.w400, _C.muted, height: 1.5)),
+            ),
+            const SizedBox(height: 22),
+            Text(kSinComplementoDonde, textAlign: TextAlign.center, style: _t(12.5, FontWeight.w400, _C.muted)),
+            const SizedBox(height: 10),
+            // En un teléfono angosto se achica entera en vez de partirse en dos.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (var i = 0; i < kSinComplementoRuta.length; i++) ...[
+                    if (i > 0) flecha,
+                    paso(kSinComplementoRuta[i]),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(kSinComplementoPago, textAlign: TextAlign.center, style: _t(12, FontWeight.w400, _C.muted)),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Un botón de la pantalla de metas.

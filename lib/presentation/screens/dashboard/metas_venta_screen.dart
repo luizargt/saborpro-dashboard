@@ -156,8 +156,11 @@ class _MetasVentaScreenState extends State<MetasVentaScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const _Encabezado(),
-                const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: LocationTabsBar()),
-                const SizedBox(height: 8),
+                // Sin el complemento no hay nada que filtrar por sucursal.
+                if (_complemento) ...[
+                  const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: LocationTabsBar()),
+                  const SizedBox(height: 8),
+                ],
                 Expanded(
                   child: LocationContentSwitcher(
                     child: RefreshIndicator(
