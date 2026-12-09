@@ -441,8 +441,9 @@ void main() {
       expect(find.text('Ticket promedio del mes · Diciembre 2026'), findsOneWidget);
       // El equipo: lo que no se ha calculado y lo pausado lo dicen.
       expect(find.text('Por calcular · meta 450'), findsOneWidget);
-      expect(find.text('Pausada · meta Q18,000.00'), findsOneWidget);
-      expect(find.text('Pausada'), findsOneWidget);
+      // Solo quien tiene meta: Dani, con la suya en pausa, no sale.
+      expect(find.text('Dani'), findsNothing);
+      expect(find.textContaining('Pausada'), findsNothing);
       expect(find.textContaining(RegExp(r'5:00|mañana|Hospedaje')), findsNothing);
       // Qué cuenta y dónde se ponen, al tocar "¿Cómo se cuenta?".
       await abrirComoSeCuenta(tester);

@@ -910,6 +910,9 @@ SeccionesMetas agruparMetas({
         case AlcanceMeta.sucursal:
           deSucursal.add(FilaMeta(meta: m, avance: a, quien: nombre, signo: signo));
         case AlcanceMeta.empleado:
+          // En "Equipo" solo sale quien tiene meta: con la suya en pausa no
+          // sale (decisión del dueño 2026-12-08; igual en el POS).
+          if (!m.activa) continue;
           final quien = (m.userName ?? '').trim().isEmpty ? 'Sin nombre' : m.userName!.trim();
           empleados.add(FilaMeta(meta: m, avance: a, quien: quien, sucursal: nombre, signo: signo));
       }

@@ -657,8 +657,9 @@ void main() {
       expect(s.globales, isEmpty);
       expect(s.sucursales.map((f) => f.meta.id), ['s1'], reason: 'la quitada no sale');
       expect(s.sucursales.single.titulo, 'Zona 10 · Venta del mes');
-      // Quien va más adelante primero; la pausada, al final.
-      expect(s.empleados.map((f) => f.quien), ['Beto', 'Ana', 'Dani']);
+      // Quien va más adelante primero. Con la meta en pausa no sale: solo
+      // quien tiene meta (el dueño, 2026-12-08).
+      expect(s.empleados.map((f) => f.quien), ['Beto', 'Ana']);
       expect(s.empleados.first.sucursal, 'Zona 10');
     });
 

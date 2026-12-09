@@ -155,9 +155,11 @@ class MetasVentaBody extends StatelessWidget {
       for (final f in s.sucursales) {
         hijos.add(TarjetaObjetivo.deFila(f, onTap: () => onAbrir(f)));
       }
-      if (s.empleados.isNotEmpty) {
+      // Solo quien tiene meta: con la suya en pausa no sale (el dueño, 2026-12-08).
+      final equipo = [for (final f in s.empleados) if (f.meta.activa) f];
+      if (equipo.isNotEmpty) {
         hijos.add(const _Seccion('Equipo'));
-        hijos.add(ListaEquipo(filas: s.empleados, onAbrir: onAbrir));
+        hijos.add(ListaEquipo(filas: equipo, onAbrir: onAbrir));
       }
       hijos.add(const ComoSeCuenta());
     }
