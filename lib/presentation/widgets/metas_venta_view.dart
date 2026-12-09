@@ -23,8 +23,13 @@ const kQueCuentaMetas = '$kQueCuentaParaLaMeta $kCuandoSeCalcula';
 /// "a tu" va con espacio que no se parte, para que la "a" no quede sola al final
 /// del primer renglón.
 const kSinComplementoTitulo = 'Ponele una Meta de Venta a\u00A0tu negocio';
-const kSinComplementoTexto = 'Puedes poner una meta por sucursal, por empleado. Puedes configurar distintos tipos de metas, '
-    'y ver aquí el avance, la proyección y cuánto te falta para llegar a la meta. Impulsa tus ventas con metas de venta.';
+const kSinComplementoTexto = 'Impulsa tus ventas con metas de venta.';
+const kSinComplementoPuntos = [
+  'Una meta por sucursal',
+  'Una meta por empleado',
+  'Distintos tipos de metas',
+  'Avance, proyección y cuánto te falta',
+];
 const kSinComplementoDonde = 'Actívalo en tu app de Sabor Suite:';
 const kSinComplementoRuta = ['Más', 'Complementos', 'Metas de Venta'];
 
@@ -258,6 +263,8 @@ class _SinComplemento extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
+    // En el teléfono, un poco más chica para que cada punto quepa en un renglón.
+    final tamPunto = telefono ? 13.5 : 14.5;
     Widget paso(String texto) => Container(
           padding: EdgeInsets.symmetric(horizontal: telefono ? 10 : 12, vertical: 6),
           decoration: BoxDecoration(color: _C.tint, borderRadius: BorderRadius.circular(999)),
@@ -295,7 +302,32 @@ class _SinComplemento extends StatelessWidget {
               constraints: const BoxConstraints(maxWidth: 460),
               child: Text(kSinComplementoTexto, textAlign: TextAlign.center, style: _t(14, FontWeight.w400, _C.muted, height: 1.5)),
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 18),
+            // La lista va alineada a la izquierda y centrada como bloque.
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < kSinComplementoPuntos.length; i++)
+                  Padding(
+                    padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // La bolita, a la altura del primer renglón aunque el texto se parta.
+                        Padding(
+                          padding: EdgeInsets.only(top: (tamPunto * 1.35 - 7) / 2),
+                          child: Container(width: 7, height: 7, decoration: BoxDecoration(color: _C.accent, shape: BoxShape.circle)),
+                        ),
+                        SizedBox(width: telefono ? 11 : 13),
+                        Flexible(child: Text(kSinComplementoPuntos[i], style: _t(tamPunto, FontWeight.w500, _C.ink, height: 1.35))),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 24),
             Text(kSinComplementoDonde, textAlign: TextAlign.center, style: _t(12.5, FontWeight.w400, _C.muted)),
             const SizedBox(height: 10),
             // En un teléfono angosto se achica entera en vez de partirse en dos.

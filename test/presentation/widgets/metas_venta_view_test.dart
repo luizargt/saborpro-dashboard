@@ -451,8 +451,10 @@ void main() {
       await montar(tester, lista(complemento: false));
       expect(find.text(kSinComplementoTitulo), findsOneWidget);
       expect(kSinComplementoTitulo.replaceAll('\u00A0', ' '), 'Ponele una Meta de Venta a tu negocio');
-      expect(find.textContaining('Puedes poner una meta por sucursal, por empleado.'), findsOneWidget);
-      expect(find.textContaining('el avance, la proyección y cuánto te falta para llegar a la meta. Impulsa tus ventas con metas de venta.'), findsOneWidget);
+      expect(find.text('Impulsa tus ventas con metas de venta.'), findsOneWidget);
+      for (final punto in ['Una meta por sucursal', 'Una meta por empleado', 'Distintos tipos de metas', 'Avance, proyección y cuánto te falta']) {
+        expect(find.text(punto), findsOneWidget, reason: punto);
+      }
       expect(find.text('Actívalo en tu app de Sabor Suite:'), findsOneWidget);
       for (final paso in ['Más', 'Complementos', 'Metas de Venta']) {
         expect(find.text(paso), findsOneWidget, reason: paso);
