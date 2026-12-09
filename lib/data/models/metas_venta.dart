@@ -775,8 +775,10 @@ class MetaGlobal {
 
 /// La suma de los avances de un mismo período (de varias sucursales): meta,
 /// avance, proyección (solo si todas la tienen) y lo esperado a la fecha
-/// (igual). Lo que no se suma bien (lo necesario por día, el día en que se
-/// cumplió) no va.
+/// (igual). Lo necesario por día y para hoy es la suma de lo que le toca a
+/// cada sucursal para llegar a SU meta (solo si todas lo traen, y para hoy, del
+/// mismo día): una que ya llegó aporta 0, no compensa a las demás. El día en
+/// que se cumplió no se suma.
 AvanceMeta sumarAvances(List<AvanceMeta> v, {required String moneda}) {
   double r(double n) => (n * 100).roundToDouble() / 100;
   double suma(double Function(AvanceMeta a) f) => v.fold(0.0, (s, a) => s + f(a));
@@ -785,7 +787,10 @@ AvanceMeta sumarAvances(List<AvanceMeta> v, {required String moneda}) {
   final avance = r(suma((a) => a.avance));
   final proyeccion = deTodas((a) => a.proyeccion);
   final esperado = deTodas((a) => a.esperadoALaFecha);
+  final porDia = deTodas((a) => a.necesarioPorDia);
   final primero = v.first;
+  final mismoHoy = primero.fechaHoy != null && v.every((a) => a.fechaHoy == primero.fechaHoy);
+  final paraHoy = mismoHoy ? deTodas((a) => a.necesarioHoy) : null;
   return AvanceMeta(
     metaId: '',
     periodoKey: primero.periodoKey,
@@ -807,6 +812,9 @@ AvanceMeta sumarAvances(List<AvanceMeta> v, {required String moneda}) {
     proyeccionPorcentaje: proyeccion == null || meta <= 0 ? null : r(proyeccion / meta * 100),
     esperadoALaFecha: esperado == null ? null : r(esperado),
     falta: avance < meta ? r(meta - avance) : 0,
+    necesarioPorDia: porDia == null ? null : r(porDia),
+    necesarioHoy: paraHoy == null ? null : r(paraHoy),
+    fechaHoy: paraHoy == null ? null : primero.fechaHoy,
     // Lo de hoy en cajas cerradas, si alguna sucursal ya lo trae.
     hoyValor: v.any((a) => a.hoyValor != null) ? r(suma((a) => a.hoyValor ?? 0)) : null,
     moneda: moneda,
@@ -836,6 +844,13 @@ class SeccionesMetas {
   /// En "Todas": las sucursales cobran en monedas distintas.
   final bool monedasDistintas;
 
+  /// En "Todas": las sucursales con alguna meta de sucursal activa (de lo que
+  /// sea, también ticket promedio), para la lista "Por sucursal".
+  final Set<String> conMetas;
+
+  /// En "Todas": las sucursales con alguna meta de sucursal en pausa.
+  final Set<String> pausadas;
+
   const SeccionesMetas({
     this.todas = false,
     this.globales = const [],
@@ -844,6 +859,8 @@ class SeccionesMetas {
     this.ticketsPorSucursal = 0,
     this.enPausa = 0,
     this.monedasDistintas = false,
+    this.conMetas = const {},
+    this.pausadas = const {},
   });
 
   bool get vacia => globales.isEmpty && sucursales.isEmpty && empleados.isEmpty && ticketsPorSucursal == 0 && enPausa == 0;
@@ -925,6 +942,7 @@ SeccionesMetas _todasLasSucursales(
 ) {
   final grupos = <String, List<FilaMeta>>{};
   final signos = <String>{};
+  final conMetas = <String>{}, pausadas = <String>{};
   var tickets = 0, enPausa = 0;
   for (final m in metas) {
     if (m.alcance != AlcanceMeta.sucursal || m.eliminada) continue;
@@ -932,8 +950,10 @@ SeccionesMetas _todasLasSucursales(
     if (nombre == null) continue;
     if (!m.activa) {
       enPausa++;
+      pausadas.add(m.locationId!);
       continue;
     }
+    conMetas.add(m.locationId!);
     if (m.metrica == MetricaMeta.ticketPromedio) {
       tickets++;
       continue;
@@ -998,6 +1018,8 @@ SeccionesMetas _todasLasSucursales(
     ticketsPorSucursal: tickets,
     enPausa: enPausa,
     monedasDistintas: signos.length > 1,
+    conMetas: conMetas,
+    pausadas: pausadas,
   );
 }
 

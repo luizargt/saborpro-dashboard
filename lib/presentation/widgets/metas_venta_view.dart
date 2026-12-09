@@ -63,6 +63,20 @@ Color _colorDeEstado(EstadoMeta e, AvanceMeta? a) {
 
 // ── La lista ───────────────────────────────────────────────────────────────
 
+/// El ancho de la columna de metas (el diseño del dueño, 2026-12-08).
+const _anchoLista = 760.0;
+
+/// Quién pone las metas (cuando una sucursal no tiene).
+const kQuienLasPone = 'Quien tiene el permiso "Gestionar metas" las pone en el POS:';
+
+/// "¿Cómo se cuenta?", al pie de las metas.
+const kComoSeCuenta = [
+  'Cuenta todo lo cobrado.',
+  'No cuentan las propinas, el costo de envío ni las cuentas canceladas.',
+  kCuandoSeCalcula,
+  'Las metas se ponen en el POS (Más → Metas de Venta), quien tiene el permiso "Gestionar metas".',
+];
+
 class MetasVentaBody extends StatelessWidget {
   final SeccionesMetas secciones;
   final bool complementoActivo;
@@ -76,8 +90,13 @@ class MetasVentaBody extends StatelessWidget {
 
   final ValueChanged<FilaMeta> onAbrir;
 
-  /// Tocar una sucursal en la suma: ver sus metas y las de su equipo.
+  /// Tocar una sucursal en "Todas": ver sus metas y las de su equipo.
   final ValueChanged<String>? onSucursal;
+
+  /// Las sucursales que ve el administrador (id, nombre), en orden, para la
+  /// lista "Por sucursal" de "Todas": las que no tienen meta salen "Sin meta".
+  /// Vacía: solo las que tienen la meta principal.
+  final List<(String, String)> listaSucursales;
 
   const MetasVentaBody({
     super.key,
@@ -87,54 +106,40 @@ class MetasVentaBody extends StatelessWidget {
     required this.onAbrir,
     this.onSucursal,
     this.tituloGlobal = 'Todas las sucursales',
+    this.listaSucursales = const [],
   });
 
   @override
   Widget build(BuildContext context) {
     final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
     final h = telefono ? 16.0 : 24.0;
-    final hijos = <Widget>[];
     final s = secciones;
 
+    // Sin el complemento, la invitación va a todo el ancho (su propio diseño).
     if (!complementoActivo) {
-      hijos.add(const _SinComplemento());
-    } else if (s.vacia) {
-      // Sin botón para crear: las metas se ponen en el POS.
-      hijos.add(_Vacio(
-        icono: Icons.flag_outlined,
-        titulo: s.todas ? 'Todavía no hay metas' : 'Esta sucursal no tiene metas',
-        texto: kDondeSePonenMetas,
-      ));
-    } else {
-      void seccion(String titulo, String? nota, List<FilaMeta> filas, {bool ranking = false}) {
-        if (filas.isEmpty) return;
-        hijos.add(_TituloSeccion(titulo: titulo, nota: nota));
-        // Solo quien se está midiendo y cuyo período cuenta lleva lugar, y
-        // el lugar se cuenta entre ellos (una en pausa no se come un número).
-        var lugar = 0;
-        hijos.add(_Rejilla(children: [
-          for (final f in filas)
-            TarjetaMeta(
-              fila: f,
-              hoy: hoy,
-              puesto: ranking && !const {EstadoMeta.pausada, EstadoMeta.sinCalcular, EstadoMeta.noCuenta}.contains(f.estado)
-                  ? ++lugar
-                  : null,
-              onTap: () => onAbrir(f),
-            ),
-        ]));
-      }
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(h, 4, h, 28),
+        children: const [_SinComplemento()],
+      );
+    }
 
-      if (s.globales.isNotEmpty) {
-        hijos.add(_TituloSeccion(titulo: tituloGlobal, nota: 'La suma de las metas de cada sucursal'));
-        if (s.monedasDistintas) {
-          hijos.add(const Padding(padding: EdgeInsets.only(bottom: 10), child: _Aviso(kMonedasPorSeparado)));
-        }
-        hijos.add(_Rejilla(children: [
-          for (final g in s.globales) TarjetaGlobal(global: g, hoy: hoy, onSucursal: onSucursal),
-        ]));
+    final hijos = <Widget>[];
+    if (s.vacia) {
+      // Sin botón para crear: las metas se ponen en el POS.
+      hijos.add(_SinMetas(todas: s.todas));
+    } else {
+      if (s.monedasDistintas) hijos.add(const _Aviso(kMonedasPorSeparado));
+      final total = listaSucursales.isEmpty ? null : listaSucursales.length;
+      for (final g in s.globales) {
+        hijos.add(TarjetaObjetivo.deGlobal(g, titulo: tituloGlobal, totalSucursales: total));
       }
       if (s.todas) {
+        final lista = _ListaSucursales.filasDe(s, listaSucursales);
+        if (lista.isNotEmpty) {
+          hijos.add(const _Seccion('Por sucursal'));
+          hijos.add(_ListaSucursales(secciones: s, filas: lista, onSucursal: onSucursal));
+        }
         final aparte = [
           if (s.ticketsPorSucursal > 0) kTicketSoloPorSucursal,
           if (s.enPausa > 0)
@@ -142,116 +147,213 @@ class MetasVentaBody extends StatelessWidget {
         ];
         for (final t in aparte) {
           hijos.add(Padding(
-            padding: const EdgeInsets.only(top: 12, left: 2, right: 2),
+            padding: const EdgeInsets.symmetric(horizontal: 2),
             child: Text(t, style: _t(12.5, FontWeight.w400, _C.muted, height: 1.45)),
           ));
         }
       }
-      seccion('Metas de la sucursal', null, s.sucursales);
-      seccion('Equipo', s.empleados.length > 1 ? 'De quien va más adelante al que va más atrás' : null, s.empleados, ranking: true);
-      hijos.add(const _NotaQueCuenta());
+      for (final f in s.sucursales) {
+        hijos.add(TarjetaObjetivo.deFila(f, onTap: () => onAbrir(f)));
+      }
+      if (s.empleados.isNotEmpty) {
+        hijos.add(const _Seccion('Equipo'));
+        hijos.add(ListaEquipo(filas: s.empleados, onAbrir: onAbrir));
+      }
+      hijos.add(const ComoSeCuenta());
     }
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.fromLTRB(h, 4, h, 28),
-      children: hijos,
+      children: [
+        Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: _anchoLista),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < hijos.length; i++) ...[if (i > 0) const SizedBox(height: 16), hijos[i]],
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
 
-class _TituloSeccion extends StatelessWidget {
-  final String titulo;
-  final String? nota;
-  const _TituloSeccion({required this.titulo, this.nota});
+/// "POR SUCURSAL", "EQUIPO".
+class _Seccion extends StatelessWidget {
+  final String texto;
+  const _Seccion(this.texto);
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 18, bottom: 10, left: 2),
-        child: Wrap(
-          spacing: 10,
-          runSpacing: 2,
-          crossAxisAlignment: WrapCrossAlignment.end,
-          children: [
-            Text(titulo, style: _t(17, FontWeight.w700, _C.ink, height: 1.25)),
-            if (nota != null) Text(nota!, style: _t(12.5, FontWeight.w400, _C.muted)),
-          ],
-        ),
+        padding: const EdgeInsets.only(top: 8, left: 2),
+        child: Text(texto.toUpperCase(), style: _t(13, FontWeight.w700, _C.muted).copyWith(letterSpacing: 0.8)),
       );
 }
 
-/// Una columna en teléfono; dos en pantalla ancha.
-class _Rejilla extends StatelessWidget {
-  final List<Widget> children;
-  const _Rejilla({required this.children});
+/// Sin metas (en "Todas" o en una sucursal): dónde se ponen. Sin botón.
+class _SinMetas extends StatelessWidget {
+  final bool todas;
+  const _SinMetas({required this.todas});
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      if (c.maxWidth < 860) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 12), children[i]],
-          ],
-        );
-      }
-      final ancho = (c.maxWidth - 16) / 2;
-      return Wrap(
-        spacing: 16,
-        runSpacing: 16,
-        children: [for (final h in children) SizedBox(width: ancho, child: h)],
-      );
-    });
+    final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: telefono ? 18 : 24, vertical: telefono ? 36 : 48),
+      decoration: BoxDecoration(color: _C.card, borderRadius: BorderRadius.circular(26), border: Border.all(color: _C.line)),
+      child: Column(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(color: _C.tint, borderRadius: BorderRadius.circular(18)),
+            child: Icon(Icons.outlined_flag_rounded, color: _C.accent, size: 26),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            todas ? 'Todavía no hay metas' : 'Esta sucursal no tiene metas',
+            textAlign: TextAlign.center,
+            style: _t(20, FontWeight.w700, _C.ink, height: 1.25),
+          ),
+          const SizedBox(height: 10),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 360),
+            child: Text(kQuienLasPone, textAlign: TextAlign.center, style: _t(14.5, FontWeight.w400, _C.muted, height: 1.5)),
+          ),
+          const SizedBox(height: 14),
+          const _Ruta(['Más', 'Metas de Venta']),
+        ],
+      ),
+    );
   }
 }
 
-class _NotaQueCuenta extends StatelessWidget {
-  const _NotaQueCuenta();
+/// Los pasos en píldoras: "Más → Complementos → Metas de Venta". En un
+/// teléfono angosto se achica entera en vez de partirse en dos.
+class _Ruta extends StatelessWidget {
+  final List<String> pasos;
+  const _Ruta(this.pasos);
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 20, left: 2, right: 2),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) {
+    final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
+    Widget paso(String texto) => Container(
+          padding: EdgeInsets.symmetric(horizontal: telefono ? 10 : 12, vertical: 6),
+          decoration: BoxDecoration(color: _C.tint, borderRadius: BorderRadius.circular(999)),
+          child: Text(texto, maxLines: 1, style: _t(13, FontWeight.w700, _C.accent)),
+        );
+    final flecha = Padding(
+      padding: EdgeInsets.symmetric(horizontal: telefono ? 4 : 6),
+      child: Icon(Icons.arrow_forward_rounded, size: 14, color: _C.muted),
+    );
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < pasos.length; i++) ...[
+            if (i > 0) flecha,
+            paso(pasos[i]),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// "¿Cómo se cuenta?": se abre al tocarlo. Borde punteado, como en el diseño.
+class ComoSeCuenta extends StatefulWidget {
+  const ComoSeCuenta({super.key});
+
+  @override
+  State<ComoSeCuenta> createState() => _ComoSeCuentaState();
+}
+
+class _ComoSeCuentaState extends State<ComoSeCuenta> {
+  bool _abierta = false;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+        painter: _BordePunteado(color: _C.lineStrong, radio: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(padding: const EdgeInsets.only(top: 1), child: Icon(Icons.info_outline_rounded, size: 16, color: _C.muted)),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text('$kQueCuentaMetas $kDondeSePonenMetas', style: _t(12.5, FontWeight.w400, _C.muted, height: 1.45)),
+            Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () => setState(() => _abierta = !_abierta),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                  child: Row(
+                    children: [
+                      Icon(Icons.info_outline_rounded, size: 18, color: _C.muted),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text('¿Cómo se cuenta?', style: _t(14, FontWeight.w600, _C.muted))),
+                      AnimatedRotation(
+                        turns: _abierta ? 0.25 : 0,
+                        duration: const Duration(milliseconds: 200),
+                        child: Icon(Icons.chevron_right_rounded, size: 20, color: _C.muted),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
+            if (_abierta)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(44, 0, 18, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final t in kComoSeCuenta)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Container(width: 4, height: 4, decoration: BoxDecoration(color: _C.muted, shape: BoxShape.circle)),
+                            ),
+                            const SizedBox(width: 9),
+                            Expanded(child: Text(t, style: _t(13.5, FontWeight.w400, _C.muted, height: 1.45))),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
           ],
         ),
       );
 }
 
-class _Vacio extends StatelessWidget {
-  final IconData icono;
-  final String titulo;
-  final String texto;
-  const _Vacio({required this.icono, required this.titulo, required this.texto});
+class _BordePunteado extends CustomPainter {
+  final Color color;
+  final double radio;
+  const _BordePunteado({required this.color, required this.radio});
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: InicioCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(color: _C.tint, borderRadius: BorderRadius.circular(14)),
-                child: Icon(icono, color: _C.accent, size: 22),
-              ),
-              const SizedBox(height: 14),
-              Text(titulo, style: _t(17, FontWeight.w700, _C.ink)),
-              const SizedBox(height: 6),
-              Text(texto, style: _t(13.5, FontWeight.w400, _C.muted, height: 1.5)),
-            ],
-          ),
-        ),
-      );
+  void paint(Canvas canvas, Size size) {
+    final lapiz = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    final camino = Path()..addRRect(RRect.fromRectAndRadius((Offset.zero & size).deflate(0.5), Radius.circular(radio)));
+    for (final m in camino.computeMetrics()) {
+      for (var d = 0.0; d < m.length; d += 9) {
+        canvas.drawPath(m.extractPath(d, math.min(d + 5, m.length)), lapiz);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BordePunteado old) => old.color != color || old.radio != radio;
 }
 
 /// Sin el complemento: invita a ponerse una meta y dice dónde se activa en
@@ -265,15 +367,6 @@ class _SinComplemento extends StatelessWidget {
     final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
     // En el teléfono, un poco más chica para que cada punto quepa en un renglón.
     final tamPunto = telefono ? 13.5 : 14.5;
-    Widget paso(String texto) => Container(
-          padding: EdgeInsets.symmetric(horizontal: telefono ? 10 : 12, vertical: 6),
-          decoration: BoxDecoration(color: _C.tint, borderRadius: BorderRadius.circular(999)),
-          child: Text(texto, maxLines: 1, style: _t(13, FontWeight.w700, _C.accent)),
-        );
-    final flecha = Padding(
-      padding: EdgeInsets.symmetric(horizontal: telefono ? 4 : 6),
-      child: Icon(Icons.arrow_forward_rounded, size: 14, color: _C.muted),
-    );
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Container(
@@ -330,19 +423,7 @@ class _SinComplemento extends StatelessWidget {
             const SizedBox(height: 24),
             Text(kSinComplementoDonde, textAlign: TextAlign.center, style: _t(12.5, FontWeight.w400, _C.muted)),
             const SizedBox(height: 10),
-            // En un teléfono angosto se achica entera en vez de partirse en dos.
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < kSinComplementoRuta.length; i++) ...[
-                    if (i > 0) flecha,
-                    paso(kSinComplementoRuta[i]),
-                  ],
-                ],
-              ),
-            ),
+            const _Ruta(kSinComplementoRuta),
           ],
         ),
       ),
@@ -409,87 +490,772 @@ class _Chip extends StatelessWidget {
   }
 }
 
-/// La tarjeta de una meta en la lista.
-class TarjetaMeta extends StatelessWidget {
-  final FilaMeta fila;
-  final String hoy;
+/// "Venta del mes · Diciembre 2026" (sin avance aún, solo qué mide).
+String _queMideYCuando(String queMide, PeriodoMeta p, AvanceMeta? a) =>
+    a == null ? queMide : '$queMide · ${nombreDelPeriodo(p, a.inicio, a.fin)}';
 
-  /// El lugar en el ranking del equipo (null fuera de él).
-  final int? puesto;
-  final VoidCallback? onTap;
+/// La raya de lo que debería llevar a esta fecha, como fracción de la meta
+/// (null si no aplica: ticket promedio o período cerrado).
+double? _raya(MetricaMeta m, AvanceMeta a) =>
+    m.seAcumula && !a.cerrada && a.esperadoALaFecha != null && a.meta > 0 ? a.esperadoALaFecha! / a.meta : null;
 
-  const TarjetaMeta({super.key, required this.fila, required this.hoy, this.puesto, this.onTap});
+/// "Va adelante Q52,417.52" (verde), "Va atrás Q800.00" (rojo), "Va al día", o
+/// la etiqueta del estado ("Cumplida", "Pausada"…); null si no hay nada que decir.
+Widget? _pastilla(MetricaMeta m, AvanceMeta? a, EstadoMeta estado, String signo, {bool chica = false}) {
+  if (estado == EstadoMeta.enCurso && a != null) {
+    final d = diferenciaConLoEsperado(m, a);
+    if (d == null) return null;
+    if (d.abs() < 0.5) return _Pastilla(texto: 'Va al día', fondo: _C.subtle, tinta: _C.muted, chica: chica);
+    return d > 0
+        ? _Pastilla(texto: 'Va adelante ${valorMeta(m, d, signo)}', icono: Icons.arrow_upward_rounded, fondo: _C.giftTint, tinta: _C.gift, chica: chica)
+        : _Pastilla(texto: 'Va atrás ${valorMeta(m, -d, signo)}', icono: Icons.arrow_downward_rounded, fondo: _C.badTint, tinta: _C.bad, chica: chica);
+  }
+  final texto = etiquetaEstado(estado);
+  if (texto == null) return null;
+  final tono = _tonoEstado(estado);
+  return _Pastilla(texto: texto, fondo: tono.fondo, tinta: tono.texto, chica: chica);
+}
+
+/// [texto] acercado a la tinta hasta leerse (4.5:1) sobre [fondo]: el verde
+/// del tema claro sobre su tinte no llega solo.
+Color _legible(Color texto, Color fondo) {
+  double contraste(Color a, Color b) {
+    final la = a.computeLuminance(), lb = b.computeLuminance();
+    return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+  }
+
+  for (var t = 0.0; t <= 1.0; t += 0.1) {
+    final c = Color.lerp(texto, _C.ink, t)!;
+    if (contraste(c, fondo) >= 4.5) return c;
+  }
+  return _C.ink;
+}
+
+class _Pastilla extends StatelessWidget {
+  final String texto;
+  final IconData? icono;
+  final Color fondo;
+  final Color tinta;
+  final bool chica;
+  const _Pastilla({required this.texto, required this.fondo, required this.tinta, this.icono, this.chica = false});
 
   @override
   Widget build(BuildContext context) {
-    final m = fila.meta;
-    // Contra el monto vigente (si cambió después del último cálculo).
-    final a = fila.vigente;
-    final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
-    final periodo = a == null ? m.periodo.adjetivo : nombreDelPeriodo(m.periodo, a.inicio, a.fin);
-    final linea2 = [
-      periodo,
-      a == null ? kSeSumaAlCerrar : textoCalculado(a, hoy),
-    ].join(' · ');
+    final color = _legible(tinta, fondo);
+    return Container(
+      constraints: BoxConstraints(minHeight: chica ? 26 : 30),
+      padding: EdgeInsets.symmetric(horizontal: chica ? 10 : 12, vertical: 4),
+      decoration: BoxDecoration(color: fondo, borderRadius: BorderRadius.circular(999)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icono != null) ...[Icon(icono, size: chica ? 14 : 15, color: color), const SizedBox(width: 4)],
+          Flexible(child: Text(texto, style: _t(chica ? 12 : 13, FontWeight.w700, color))),
+        ],
+      ),
+    );
+  }
+}
 
+/// Una meta como en el diseño del dueño (2026-12-08): qué mide y de quién,
+/// cómo va contra lo esperado, cuánto lleva de cuánto, la barra con la raya de
+/// lo que debería llevar, y los cuadros de hoy, lo que falta y la proyección.
+/// Tocarla abre el detalle (día por día y períodos anteriores).
+class TarjetaObjetivo extends StatelessWidget {
+  final String titulo;
+  final String subtitulo;
+  final MetricaMeta metrica;
+  final String signo;
+
+  /// Contra el monto vigente; null si aún no se calcula.
+  final AvanceMeta? avance;
+  final EstadoMeta estado;
+
+  /// El monto que se muestra mientras no hay avance.
+  final double montoSinAvance;
+  final bool activa;
+
+  /// Avisos al pie ("1 sucursal aún por calcular…").
+  final List<String> avisos;
+  final VoidCallback? onTap;
+
+  const TarjetaObjetivo({
+    super.key,
+    required this.titulo,
+    required this.subtitulo,
+    required this.metrica,
+    required this.signo,
+    required this.avance,
+    required this.estado,
+    required this.montoSinAvance,
+    this.activa = true,
+    this.avisos = const [],
+    this.onTap,
+  });
+
+  /// Una meta de sucursal.
+  factory TarjetaObjetivo.deFila(FilaMeta f, {VoidCallback? onTap}) {
+    final a = f.vigente;
+    return TarjetaObjetivo(
+      titulo: f.quien,
+      subtitulo: _queMideYCuando(f.meta.queMide, f.meta.periodo, a),
+      metrica: f.meta.metrica,
+      signo: f.signo,
+      avance: a,
+      estado: f.estado,
+      montoSinAvance: f.meta.monto,
+      activa: f.meta.activa,
+      onTap: onTap,
+    );
+  }
+
+  /// La suma de las sucursales que miden lo mismo ("Todas las sucursales").
+  factory TarjetaObjetivo.deGlobal(MetaGlobal g, {required String titulo, int? totalSucursales}) {
+    final a = g.avance;
+    final n = g.sumadas.length + g.porCalcular.length;
+    final total = totalSucursales != null && totalSucursales >= n ? totalSucursales : null;
+    final cuantas = total == null
+        ? (n == 1 ? '1 sucursal' : '$n sucursales')
+        : (total == 1 ? '1 sucursal con meta' : '$n de $total sucursales con meta');
+    final faltan = g.porCalcular.length;
+    return TarjetaObjetivo(
+      titulo: titulo,
+      subtitulo: [
+        _queMideYCuando(g.queMide, g.periodo, a),
+        cuantas,
+        if (g.porMoneda) 'en ${g.signo}',
+      ].join(' · '),
+      metrica: g.metrica,
+      signo: g.signo,
+      avance: a,
+      estado: g.estado,
+      montoSinAvance: g.montoDeTodas,
+      avisos: [
+        if (faltan > 0 && a != null)
+          faltan == 1 ? '1 sucursal aún por calcular: no entra a la suma.' : '$faltan sucursales aún por calcular: no entran a la suma.',
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
+    final a = avance;
+    final pastilla = _pastilla(metrica, a, estado, signo);
+    final titulos = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(subtitulo, style: _t(13, FontWeight.w500, _C.muted, height: 1.35)),
+        const SizedBox(height: 2),
+        Text(titulo, style: _t(18, FontWeight.w700, _C.ink, height: 1.25)),
+      ],
+    );
+    final raya = a == null ? null : _raya(metrica, a);
+
+    final contenido = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (pastilla == null)
+          titulos
+        else
+          LayoutBuilder(
+            builder: (context, c) => c.maxWidth < 440
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [titulos, const SizedBox(height: 10), pastilla],
+                  )
+                : Row(children: [Expanded(child: titulos), const SizedBox(width: 10), pastilla]),
+          ),
+        SizedBox(height: telefono ? 16 : 18),
+        if (a == null) ...[
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text('Meta ${valorMeta(metrica, montoSinAvance, signo)}', maxLines: 1, style: _t(telefono ? 24 : 28, FontWeight.w700, _C.ink)),
+          ),
+          const SizedBox(height: 14),
+          _Medidor(valor: 0, color: _C.soft, alto: 14, sobresale: 5, anchoMarca: 3),
+          const SizedBox(height: 12),
+          Text(
+            activa ? kCuandoSeCalcula : 'Pausada en el POS: no se calcula ni avisa hasta que la reanuden.',
+            style: _t(12.5, FontWeight.w400, _C.muted, height: 1.4),
+          ),
+        ] else ...[
+          _Monto(metrica: metrica, avance: a, signo: signo),
+          const SizedBox(height: 14),
+          _Medidor(
+            valor: a.meta > 0 ? a.avance / a.meta : 0,
+            color: a.cumplida ? _C.gift : _C.accent,
+            marca: raya,
+            alto: 14,
+            sobresale: 5,
+            anchoMarca: 3,
+          ),
+          if (raya != null) ...[
+            const SizedBox(height: 8),
+            _LeyendaRaya('Lo que debería llevar hoy: ${valorMeta(metrica, a.esperadoALaFecha!, signo)}'),
+          ],
+          if (CuadrosMeta.hay(metrica, a)) ...[
+            const SizedBox(height: 18),
+            CuadrosMeta(metrica: metrica, avance: a, signo: signo),
+          ],
+          // Un período que no cuenta no es ni cumplido ni fallado.
+          if (a.cerrada && a.cuenta) ...[
+            const SizedBox(height: 12),
+            Text(
+              a.cumplida ? 'Período cerrado: la cumplió.' : 'Período cerrado: no llegó.',
+              style: _t(12.5, FontWeight.w600, a.cumplida ? _C.gift : _C.muted),
+            ),
+          ],
+          if (a.diasSinDatos > 0) ...[
+            const SizedBox(height: 8),
+            Text(
+              a.diasSinDatos == 1 ? '1 día sin datos todavía.' : '${a.diasSinDatos} días sin datos todavía.',
+              style: _t(12, FontWeight.w400, _C.warn),
+            ),
+          ],
+        ],
+        for (final t in avisos) ...[
+          const SizedBox(height: 10),
+          Text(t, style: _t(12.5, FontWeight.w500, _C.warn, height: 1.4)),
+        ],
+      ],
+    );
+
+    final radio = BorderRadius.circular(telefono ? 22 : 26);
     return Material(
       color: _C.card,
-      borderRadius: BorderRadius.circular(24),
+      shape: RoundedRectangleBorder(borderRadius: radio, side: BorderSide(color: _C.line)),
       child: InkWell(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: radio,
         onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.all(telefono ? 18 : 22),
+        child: Padding(padding: EdgeInsets.all(telefono ? 18 : 24), child: contenido),
+      ),
+    );
+  }
+}
+
+/// "Q249.50 de Q6,000.00" y el porcentaje a la derecha. En un teléfono el
+/// "de…" baja de renglón antes que encoger la cifra.
+class _Monto extends StatelessWidget {
+  final MetricaMeta metrica;
+  final AvanceMeta avance;
+  final String signo;
+  const _Monto({required this.metrica, required this.avance, required this.signo});
+
+  @override
+  Widget build(BuildContext context) {
+    final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
+    final a = avance;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 2,
+            crossAxisAlignment: WrapCrossAlignment.end,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  valorMeta(metrica, a.avance, signo),
+                  maxLines: 1,
+                  style: _t(telefono ? 28 : 34, FontWeight.w700, _C.ink, height: 1.1).copyWith(letterSpacing: -0.5),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 3),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text('de ${valorMeta(metrica, a.meta, signo)}', maxLines: 1, style: _t(telefono ? 14.5 : 16, FontWeight.w500, _C.muted)),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        Text(porcentajeMeta(a.porcentaje), style: _t(22, FontWeight.w700, _C.muted, height: 1.1)),
+      ],
+    );
+  }
+}
+
+/// "| Lo que debería llevar hoy: Q1,342.07" (la raya de la barra).
+class _LeyendaRaya extends StatelessWidget {
+  final String texto;
+  const _LeyendaRaya(this.texto);
+
+  @override
+  Widget build(BuildContext context) => Row(
+        children: [
+          Container(width: 3, height: 12, decoration: BoxDecoration(color: _C.ink, borderRadius: BorderRadius.circular(2))),
+          const SizedBox(width: 6),
+          Flexible(child: Text(texto, style: _t(12.5, FontWeight.w400, _C.muted))),
+        ],
+      );
+}
+
+/// Los cuadros de una meta en curso: lo que hay que vender hoy (destacado),
+/// lo que falta y a cuánto cierra si sigue así. En un teléfono el de hoy va
+/// arriba, a todo el ancho.
+class CuadrosMeta extends StatelessWidget {
+  final MetricaMeta metrica;
+  final AvanceMeta avance;
+  final String signo;
+  const CuadrosMeta({super.key, required this.metrica, required this.avance, required this.signo});
+
+  /// Si hay algún cuadro que mostrar.
+  static bool hay(MetricaMeta m, AvanceMeta a) => _destacado(m, a, '') != null || _otros(m, a, '').isNotEmpty;
+
+  /// Una cifra de un cuadro: dinero con centavos; cuentas y unidades, enteras
+  /// hacia arriba (no se vende media cuenta).
+  static String _cifra(MetricaMeta m, double v, String signo) {
+    if (m.esDinero) return valorMeta(m, v, signo);
+    final n = valorMeta(m, v.ceilToDouble(), signo);
+    return m == MetricaMeta.tickets ? '$n cuentas' : n;
+  }
+
+  static CuadroMeta? _destacado(MetricaMeta m, AvanceMeta a, String signo) {
+    if (!m.seAcumula || a.cerrada || a.cumplida) return null;
+    final verbo = m == MetricaMeta.tickets ? 'cobrar' : 'vender';
+    if (a.necesarioHoy != null && a.fechaHoy != null) {
+      final dia = fechaConDia(a.fechaHoy!).split(' ').first.toLowerCase();
+      return CuadroMeta(
+        etiqueta: 'Hoy ($dia) hay que $verbo',
+        valor: _cifra(m, a.necesarioHoy!, signo),
+        nota: a.diasRestantes > 1 && a.necesarioPorDia != null
+            ? 'Promedio: ${_cifra(m, a.necesarioPorDia!, signo)} al día · ${a.diasRestantes} días'
+            : a.diasRestantes == 1
+                ? 'Es el último día'
+                : null,
+        destacado: true,
+      );
+    }
+    if (a.necesarioPorDia != null && a.diasRestantes > 0) {
+      return CuadroMeta(
+        etiqueta: a.diasRestantes == 1 ? 'El último día hay que $verbo' : 'Cada día hay que $verbo',
+        valor: _cifra(m, a.necesarioPorDia!, signo),
+        nota: a.diasRestantes > 1 ? '${a.diasRestantes} días' : null,
+        destacado: true,
+      );
+    }
+    return null;
+  }
+
+  static List<CuadroMeta> _otros(MetricaMeta m, AvanceMeta a, String signo) => [
+        if (m.seAcumula && !a.cerrada && !a.cumplida && a.falta > 0) CuadroMeta(etiqueta: 'Falta', valor: _cifra(m, a.falta, signo)),
+        if (a.cumplida && !a.cerrada && a.cumplidaEl != null) CuadroMeta(etiqueta: 'La cumplió', valor: fechaConDia(a.cumplidaEl!)),
+        if (m.seAcumula && !a.cerrada && a.proyeccion != null)
+          CuadroMeta(
+            etiqueta: 'Si sigue así, cierra en',
+            valor: _cifra(m, a.proyeccion!, signo),
+            nota: a.proyeccionPorcentaje == null ? null : '${porcentajeMeta(a.proyeccionPorcentaje!)} de la meta',
+          ),
+      ];
+
+  @override
+  Widget build(BuildContext context) {
+    final hoy = _destacado(metrica, avance, signo);
+    final otros = _otros(metrica, avance, signo);
+    Widget fila(List<Widget> piezas, List<int> pesos) => IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < piezas.length; i++) ...[
+                if (i > 0) const SizedBox(width: 10),
+                Expanded(flex: pesos[i], child: piezas[i]),
+              ],
+            ],
+          ),
+        );
+    return LayoutBuilder(builder: (context, c) {
+      if (c.maxWidth < 520) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (hoy != null) hoy,
+            if (hoy != null && otros.isNotEmpty) const SizedBox(height: 10),
+            if (otros.isNotEmpty) fila(otros, [for (final _ in otros) 1]),
+          ],
+        );
+      }
+      final todos = <Widget>[if (hoy != null) hoy, ...otros];
+      return fila(todos, [if (hoy != null) 125, for (final _ in otros) 100]);
+    });
+  }
+}
+
+/// Un cuadro: la etiqueta, la cifra y una nota. El destacado (lo de hoy) va
+/// en el color de la marca.
+class CuadroMeta extends StatelessWidget {
+  final String etiqueta;
+  final String valor;
+  final String? nota;
+  final bool destacado;
+  const CuadroMeta({super.key, required this.etiqueta, required this.valor, this.nota, this.destacado = false});
+
+  /// El texto sobre el color de la marca: blanco sobre el morado del tema
+  /// claro; casi negro sobre el morado claro del oscuro (como en el diseño).
+  static Color _sobreAcento() {
+    const oscuro = Color(0xFF12081F);
+    final fondo = _C.accent.computeLuminance();
+    final conBlanco = 1.05 / (fondo + 0.05);
+    final conOscuro = (fondo + 0.05) / (oscuro.computeLuminance() + 0.05);
+    return conBlanco >= conOscuro ? _C.onAccent : oscuro;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sobre = _sobreAcento();
+    final tinta = destacado ? sobre : _C.ink;
+    final suave = destacado ? sobre.withValues(alpha: 0.85) : _C.muted;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: destacado ? _C.accent : _C.subtle, borderRadius: BorderRadius.circular(18)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(etiqueta, style: _t(12.5, FontWeight.w500, suave, height: 1.3)),
+          const SizedBox(height: 2),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(valor, maxLines: 1, style: _t(20, FontWeight.w700, tinta, height: 1.25)),
+          ),
+          if (nota != null) ...[
+            const SizedBox(height: 2),
+            Text(nota!, style: _t(12, FontWeight.w400, suave, height: 1.35)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// El equipo de una sucursal: de quien va más adelante al que va más atrás.
+/// Tocar a alguien abre sus cuadros (hoy, lo que falta, la proyección).
+class ListaEquipo extends StatefulWidget {
+  final List<FilaMeta> filas;
+  final ValueChanged<FilaMeta> onAbrir;
+  const ListaEquipo({super.key, required this.filas, required this.onAbrir});
+
+  @override
+  State<ListaEquipo> createState() => _ListaEquipoState();
+}
+
+class _ListaEquipoState extends State<ListaEquipo> {
+  String? _abierta;
+
+  @override
+  Widget build(BuildContext context) {
+    final filas = widget.filas;
+    // Si el equipo tiene metas de cosas distintas, cada renglón dice qué mide.
+    final varias = filas.map((f) => f.meta.queMide).toSet().length > 1;
+    var lugar = 0;
+    return _Caja(
+      children: [
+        for (final f in filas)
+          _FilaEquipo(
+            fila: f,
+            // Solo quien se está midiendo y cuyo período cuenta lleva lugar, y
+            // el lugar se cuenta entre ellos (una en pausa no se come un número).
+            puesto: !const {EstadoMeta.pausada, EstadoMeta.sinCalcular, EstadoMeta.noCuenta}.contains(f.estado) ? ++lugar : null,
+            conQueMide: varias,
+            abierta: _abierta == f.meta.id,
+            onTap: () => setState(() => _abierta = _abierta == f.meta.id ? null : f.meta.id),
+            onDetalle: () => widget.onAbrir(f),
+          ),
+      ],
+    );
+  }
+}
+
+/// Una tarjeta con renglones separados por una línea.
+class _Caja extends StatelessWidget {
+  final List<Widget> children;
+  const _Caja({required this.children});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(color: _C.card, borderRadius: BorderRadius.circular(26), border: Border.all(color: _C.line)),
+        child: Material(
+          type: MaterialType.transparency,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (puesto != null) ...[_Puesto(puesto!), const SizedBox(width: 10)],
-                  Expanded(
-                    child: Text(fila.titulo, maxLines: 2, overflow: TextOverflow.ellipsis, style: _t(15.5, FontWeight.w700, _C.ink, height: 1.3)),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              // El estado va en su propia línea, junto al período: "No cuenta
-              // (pausa)" no cabe al lado del título a 360dp.
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  if (etiquetaEstado(fila.estado) != null) _Chip(fila.estado),
-                  Text(linea2, style: _t(12.5, FontWeight.w400, _C.muted, height: 1.4)),
-                ],
-              ),
-              const SizedBox(height: 14),
-              if (a == null)
-                _SinAvance(meta: m, signo: fila.signo)
-              else
-                _Avance(metrica: m.metrica, signo: fila.signo, color: _colorDe(fila), avance: a),
+              for (var i = 0; i < children.length; i++) ...[
+                if (i > 0) Divider(height: 1, thickness: 1, color: _C.line),
+                children[i],
+              ],
             ],
           ),
+        ),
+      );
+}
+
+class _FilaEquipo extends StatelessWidget {
+  final FilaMeta fila;
+  final int? puesto;
+  final bool conQueMide;
+  final bool abierta;
+  final VoidCallback onTap;
+  final VoidCallback onDetalle;
+  const _FilaEquipo({
+    required this.fila,
+    required this.puesto,
+    required this.conQueMide,
+    required this.abierta,
+    required this.onTap,
+    required this.onDetalle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
+    final m = fila.meta;
+    final a = fila.vigente;
+    final cifras = a != null
+        ? '${valorMeta(m.metrica, a.avance, fila.signo)} de ${valorMeta(m.metrica, a.meta, fila.signo)}'
+        : '${m.activa ? 'Por calcular' : 'Pausada'} · meta ${valorMeta(m.metrica, m.monto, fila.signo)}';
+    final pastilla = _pastilla(m.metrica, a, fila.estado, fila.signo, chica: true);
+    final gap = telefono ? 10.0 : 12.0;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: telefono ? 16 : 20, vertical: telefono ? 14 : 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                _Lugar(puesto),
+                SizedBox(width: gap),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(fila.quien, maxLines: 1, overflow: TextOverflow.ellipsis, style: _t(15.5, FontWeight.w600, _C.ink)),
+                      if (conQueMide) Text(m.queMide, style: _t(13, FontWeight.w500, _C.muted, height: 1.35)),
+                      _CifraRenglon(cifras),
+                      const SizedBox(height: 8),
+                      _Medidor(
+                        valor: a == null || a.meta <= 0 ? 0 : a.avance / a.meta,
+                        color: a != null && a.cumplida ? _C.gift : _C.accent,
+                        marca: a == null ? null : _raya(m.metrica, a),
+                        alto: 8,
+                      ),
+                    ],
+                  ),
+                ),
+                if (a != null) ...[
+                  SizedBox(width: gap),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: 46),
+                    child: Text(porcentajeMeta(a.porcentaje), textAlign: TextAlign.right, style: _t(17, FontWeight.w700, _C.ink)),
+                  ),
+                ],
+                const SizedBox(width: 4),
+                AnimatedRotation(
+                  turns: abierta ? 0.25 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: Icon(Icons.chevron_right_rounded, size: 20, color: _C.muted),
+                ),
+              ],
+            ),
+            if (pastilla != null)
+              Padding(
+                padding: EdgeInsets.only(left: 30 + gap, top: 8),
+                child: Align(alignment: Alignment.centerLeft, child: pastilla),
+              ),
+            if (abierta) ...[
+              if (a != null && CuadrosMeta.hay(m.metrica, a)) ...[
+                const SizedBox(height: 14),
+                CuadrosMeta(metrica: m.metrica, avance: a, signo: fila.signo),
+              ] else if (a == null) ...[
+                const SizedBox(height: 12),
+                Text(
+                  m.activa ? kCuandoSeCalcula : 'Pausada en el POS: no se calcula ni avisa hasta que la reanuden.',
+                  style: _t(12.5, FontWeight.w400, _C.muted, height: 1.4),
+                ),
+              ],
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: onDetalle,
+                  style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8), minimumSize: const Size(0, 40)),
+                  child: Text('Ver día por día y períodos anteriores', style: _t(13, FontWeight.w600, _C.accent)),
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );
   }
 }
 
-class _Puesto extends StatelessWidget {
-  final int n;
-  const _Puesto(this.n);
+/// "Q188.00 de Q500.00" bajo un nombre: en un renglón, encogiéndose antes que
+/// partir una cifra.
+class _CifraRenglon extends StatelessWidget {
+  final String texto;
+  const _CifraRenglon(this.texto);
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(texto, maxLines: 1, style: _t(13, FontWeight.w400, _C.muted, height: 1.35)),
+      );
+}
+
+/// El lugar en el ranking (el primero resaltado); "–" para quien no se está
+/// midiendo.
+class _Lugar extends StatelessWidget {
+  final int? n;
+  const _Lugar(this.n);
 
   @override
   Widget build(BuildContext context) => Container(
-        constraints: const BoxConstraints(minWidth: 26),
-        height: 26,
-        padding: const EdgeInsets.symmetric(horizontal: 6),
+        width: 30,
+        height: 30,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: n == 1 ? _C.tint : _C.subtle, borderRadius: BorderRadius.circular(999)),
-        child: Text('$n', style: _t(12.5, FontWeight.w700, n == 1 ? _C.accent : _C.muted)),
+        decoration: BoxDecoration(color: n == 1 ? _C.tint : _C.subtle, shape: BoxShape.circle),
+        child: Text(n == null ? '–' : '$n', style: _t(13, FontWeight.w700, n == 1 ? _C.accent : _C.muted)),
       );
+}
+
+/// "Por sucursal" en "Todas": cada sucursal con su meta principal (la primera
+/// de la suma, normalmente la venta del mes), o por qué no tiene. Tocarla
+/// lleva a sus metas y las de su equipo.
+class _ListaSucursales extends StatelessWidget {
+  final SeccionesMetas secciones;
+  final List<(String, String)> filas;
+  final ValueChanged<String>? onSucursal;
+  const _ListaSucursales({required this.secciones, required this.filas, required this.onSucursal});
+
+  /// Las sucursales a listar: las que ve el administrador o, sin esa lista,
+  /// las que entran a la meta principal.
+  static List<(String, String)> filasDe(SeccionesMetas s, List<(String, String)> todas) {
+    if (todas.isNotEmpty) return todas;
+    final g = s.globales.isEmpty ? null : s.globales.first;
+    if (g == null) return const [];
+    return [
+      for (final f in [...g.sumadas, ...g.porCalcular])
+        if (f.meta.locationId != null) (f.meta.locationId!, f.quien),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = secciones;
+    final principal = s.globales.isEmpty ? null : s.globales.first;
+    // Las sumas de lo mismo que la principal (con monedas distintas hay una
+    // por moneda).
+    final mismas = [
+      for (final g in s.globales)
+        if (principal != null && g.queMide == principal.queMide) g,
+    ];
+    return _Caja(
+      children: [
+        for (final (id, nombre) in filas)
+          _FilaSucursal(
+            nombre: nombre,
+            fila: _buscar(mismas, id),
+            sumada: mismas.any((g) => g.sumadas.any((f) => f.meta.locationId == id)),
+            sinMeta: principal == null
+                ? (s.conMetas.contains(id) ? 'Ver sus metas' : (s.pausadas.contains(id) ? 'Meta en pausa' : 'Sin meta'))
+                : s.conMetas.contains(id)
+                    ? 'Sin meta de ${principal.queMide.toLowerCase()}'
+                    : (s.pausadas.contains(id) ? 'Meta en pausa' : 'Sin meta'),
+            onTap: onSucursal == null ? null : () => onSucursal!(id),
+          ),
+      ],
+    );
+  }
+
+  static FilaMeta? _buscar(List<MetaGlobal> globales, String id) {
+    for (final g in globales) {
+      for (final f in [...g.sumadas, ...g.porCalcular]) {
+        if (f.meta.locationId == id) return f;
+      }
+    }
+    return null;
+  }
+}
+
+class _FilaSucursal extends StatelessWidget {
+  final String nombre;
+  final FilaMeta? fila;
+  final bool sumada;
+  final String sinMeta;
+  final VoidCallback? onTap;
+  const _FilaSucursal({required this.nombre, required this.fila, required this.sumada, required this.sinMeta, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final telefono = MediaQuery.sizeOf(context).width <= kInicioQuiebreTelefono;
+    final f = fila;
+    final a = sumada ? f?.vigente : null;
+    final m = f?.meta;
+    final texto = f == null
+        ? sinMeta
+        : a == null
+            ? 'Por calcular · meta ${valorMeta(m!.metrica, m.monto, f.signo)}'
+            : '${valorMeta(m!.metrica, a.avance, f.signo)} de ${valorMeta(m.metrica, a.meta, f.signo)}';
+    final gap = telefono ? 10.0 : 12.0;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: telefono ? 16 : 20, vertical: telefono ? 14 : 16),
+        child: Row(
+          children: [
+            Container(
+              width: 30,
+              height: 30,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: _C.subtle, shape: BoxShape.circle),
+              child: Icon(Icons.storefront_outlined, size: 16, color: _C.muted),
+            ),
+            SizedBox(width: gap),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(nombre, maxLines: 1, overflow: TextOverflow.ellipsis, style: _t(15.5, FontWeight.w600, _C.ink)),
+                  if (f == null) Text(texto, style: _t(13, FontWeight.w400, _C.muted, height: 1.35)) else _CifraRenglon(texto),
+                  if (a != null) ...[
+                    const SizedBox(height: 8),
+                    _Medidor(
+                      valor: a.meta > 0 ? a.avance / a.meta : 0,
+                      color: a.cumplida ? _C.gift : _C.accent,
+                      marca: _raya(m!.metrica, a),
+                      alto: 8,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (a != null) ...[
+              SizedBox(width: gap),
+              ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 46),
+                child: Text(porcentajeMeta(a.porcentaje), textAlign: TextAlign.right, style: _t(17, FontWeight.w700, _C.ink)),
+              ),
+            ],
+            if (onTap != null) ...[
+              const SizedBox(width: 4),
+              Icon(Icons.chevron_right_rounded, size: 20, color: _C.muted),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _SinAvance extends StatelessWidget {
@@ -656,13 +1422,23 @@ class _Medidor extends StatelessWidget {
   final Color color;
   final double? marca;
   final String? etiqueta;
+  final double alto;
 
-  static const alto = 10.0;
-  static const sobresale = 4.0;
-  static const anchoMarca = 2.0;
+  /// Cuánto sobresale la raya arriba y abajo de la barra.
+  final double sobresale;
+  final double anchoMarca;
+
   static const letra = 10.5;
 
-  const _Medidor({required this.valor, required this.color, this.marca, this.etiqueta});
+  const _Medidor({
+    required this.valor,
+    required this.color,
+    this.marca,
+    this.etiqueta,
+    this.alto = 10,
+    this.sobresale = 4,
+    this.anchoMarca = 2,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1010,135 +1786,6 @@ class _PintorBarras extends CustomPainter {
   @override
   bool shouldRepaint(_PintorBarras old) =>
       old.dias != dias || old.valores != valores || old.metas != metas || old.barra != barra || old.raya != raya;
-}
-
-// ── Todas las sucursales ───────────────────────────────────────────────────
-
-/// La suma de las sucursales que miden lo mismo, con el desglose por
-/// sucursal. Tocar una sucursal lleva a sus metas y las de su equipo.
-class TarjetaGlobal extends StatelessWidget {
-  final MetaGlobal global;
-  final String hoy;
-  final ValueChanged<String>? onSucursal;
-
-  const TarjetaGlobal({super.key, required this.global, required this.hoy, this.onSucursal});
-
-  @override
-  Widget build(BuildContext context) {
-    final g = global;
-    final a = g.avance;
-    final n = g.sumadas.length + g.porCalcular.length;
-    final linea2 = [
-      n == 1 ? '1 sucursal' : '$n sucursales',
-      if (g.porMoneda) 'en ${g.signo}',
-      if (a != null) nombreDelPeriodo(g.periodo, a.inicio, a.fin),
-      a == null ? kSeSumaAlCerrar : textoCalculado(a, hoy),
-    ].join(' · ');
-    final faltan = g.porCalcular.length;
-
-    return InicioCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(g.queMide, maxLines: 2, overflow: TextOverflow.ellipsis, style: _t(15.5, FontWeight.w700, _C.ink, height: 1.3)),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              if (etiquetaEstado(g.estado) != null) _Chip(g.estado),
-              Text(linea2, style: _t(12.5, FontWeight.w400, _C.muted, height: 1.4)),
-            ],
-          ),
-          const SizedBox(height: 14),
-          if (a == null) ...[
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text('Meta ${valorMeta(g.metrica, g.montoDeTodas, g.signo)}', maxLines: 1, style: _t(20, FontWeight.w700, _C.ink)),
-            ),
-            const SizedBox(height: 10),
-            _Medidor(valor: 0, color: _C.soft),
-          ] else
-            _Avance(metrica: g.metrica, signo: g.signo, color: _colorDeEstado(g.estado, a), avance: a),
-          if (faltan > 0 && a != null) ...[
-            const SizedBox(height: 10),
-            Text(
-              faltan == 1 ? '1 sucursal aún por calcular: no entra a la suma.' : '$faltan sucursales aún por calcular: no entran a la suma.',
-              style: _t(12.5, FontWeight.w500, _C.warn, height: 1.4),
-            ),
-          ],
-          const SizedBox(height: 14),
-          Text('Por sucursal', style: _t(13, FontWeight.w700, _C.ink)),
-          const SizedBox(height: 4),
-          for (final f in [...g.sumadas, ...g.porCalcular])
-            _FilaSucursal(
-              fila: f,
-              onTap: onSucursal == null || f.meta.locationId == null ? null : () => onSucursal!(f.meta.locationId!),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Una sucursal dentro de la suma: cuánto lleva de su meta y su porcentaje.
-class _FilaSucursal extends StatelessWidget {
-  final FilaMeta fila;
-  final VoidCallback? onTap;
-  const _FilaSucursal({required this.fila, this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final a = fila.vigente;
-    final m = fila.meta;
-    // Material transparente: el toque se ve sobre el fondo de la tarjeta.
-    return Material(
-      type: MaterialType.transparency,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 52),
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          decoration: BoxDecoration(border: Border(top: BorderSide(color: _C.line))),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(fila.quien, maxLines: 1, overflow: TextOverflow.ellipsis, style: _t(13.5, FontWeight.w600, _C.ink)),
-                    const SizedBox(height: 1),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        a == null
-                            ? 'Por calcular · meta ${valorMeta(m.metrica, m.monto, fila.signo)}'
-                            : '${valorMeta(m.metrica, a.avance, fila.signo)} de ${valorMeta(m.metrica, a.meta, fila.signo)}',
-                        maxLines: 1,
-                        style: _t(12, FontWeight.w400, _C.muted),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              if (a != null) ...[
-                const SizedBox(width: 10),
-                Text(porcentajeMeta(a.porcentaje), style: _t(15, FontWeight.w700, _C.ink)),
-              ],
-              if (onTap != null) ...[
-                const SizedBox(width: 4),
-                Icon(Icons.chevron_right_rounded, size: 20, color: _C.muted),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 // ── Piezas ─────────────────────────────────────────────────────────────────

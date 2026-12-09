@@ -143,6 +143,7 @@ class _MetasVentaScreenState extends State<MetasVentaScreen> {
         tituloGlobal: dash.puedeEditarMoneda ? 'Todas las sucursales' : 'Tus sucursales',
         onAbrir: _abrirDetalle,
         onSucursal: dash.selectLocation,
+        listaSucursales: sucursales,
       );
     }
 

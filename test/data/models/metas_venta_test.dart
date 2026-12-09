@@ -745,10 +745,34 @@ void main() {
       expect(a.esperadoALaFecha, 10000);
       expect(a.falta, 26000);
       expect(a.cumplida, isFalse);
-      expect(a.necesarioPorDia, isNull, reason: 'lo necesario por día no se suma bien entre sucursales');
+      expect(a.necesarioPorDia, isNull, reason: 'solo se suma si todas lo traen');
+      expect(a.necesarioHoy, isNull);
       expect(g.montoDeTodas, 60000);
       expect(g.estado, EstadoMeta.enCurso);
       expect(s.monedasDistintas, isFalse);
+    });
+
+    test('lo de hoy y por día: la suma de lo que le toca a cada una, solo si todas lo traen del mismo día', () {
+      AvanceMeta x(double porDia, double hoy, String fecha) => AvanceMeta.desde({
+            'periodo_key': '2026-12', 'inicio': '2026-12-01', 'fin': '2026-12-31', 'meta': 100, 'avance': 40,
+            'necesario_por_dia': porDia, 'necesario_hoy': hoy, 'fecha_hoy': fecha,
+          })!;
+      final a = sumarAvances([x(239.6, 38.32, '2026-12-08'), x(13, 2.08, '2026-12-08')], moneda: 'Q');
+      expect(a.necesarioPorDia, 252.6);
+      expect(a.necesarioHoy, 40.4);
+      expect(a.fechaHoy, '2026-12-08');
+      final b = sumarAvances([x(239.6, 38.32, '2026-12-08'), x(13, 2.08, '2026-12-07')], moneda: 'Q');
+      expect(b.necesarioHoy, isNull, reason: 'de días distintos no se suma');
+      expect(b.necesarioPorDia, 252.6);
+    });
+
+    test('marca las sucursales con metas activas y las que tienen alguna en pausa', () {
+      final s = sumar([
+        meta(id: 'a', loc: 'l1', monto: 30000),
+        meta(id: 'b', loc: 'l2', monto: 20000, activa: false),
+      ], {});
+      expect(s.conMetas, {'l1'});
+      expect(s.pausadas, {'l2'});
     });
 
     test('lo de hoy en cajas cerradas se suma si alguna lo trae', () {

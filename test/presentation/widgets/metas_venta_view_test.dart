@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:saborpro_reports/core/theme/tema_manager.dart';
@@ -238,13 +239,44 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Widget lista({SeccionesMetas? s, bool complemento = true, ValueChanged<FilaMeta>? onAbrir, ValueChanged<String>? onSucursal}) => MetasVentaBody(
+  Widget lista({
+    SeccionesMetas? s,
+    bool complemento = true,
+    ValueChanged<FilaMeta>? onAbrir,
+    ValueChanged<String>? onSucursal,
+    List<(String, String)> listaSucursales = const [],
+  }) =>
+      MetasVentaBody(
         secciones: s ?? deSucursal,
         complementoActivo: complemento,
         hoy: hoy,
         onAbrir: onAbrir ?? (_) {},
         onSucursal: onSucursal ?? (_) {},
+        listaSucursales: listaSucursales,
       );
+
+  /// El cuadro de hoy va en el color de la marca: su texto se mide contra ese
+  /// fondo, no contra el de la tarjeta.
+  final cuadroDestacado = find.byWidgetPredicate((w) => w is CuadroMeta && w.destacado);
+
+  /// Todo texto del cuadro de hoy llega a 4.5:1 sobre el color de la marca.
+  void expectContrasteDelDestacado(WidgetTester tester) {
+    for (final e in find.descendant(of: cuadroDestacado, matching: find.byType(RichText)).evaluate()) {
+      final rp = e.renderObject! as RenderParagraph;
+      final color = rp.text.style?.color;
+      if (color == null) continue;
+      final fondo = InicioColores.accent;
+      final efectivo = Color.alphaBlend(color, fondo);
+      expect(contraste(efectivo, fondo), greaterThanOrEqualTo(4.5),
+          reason: '"${rp.text.toPlainText()}" tiene contraste ${contraste(efectivo, fondo).toStringAsFixed(2)} en el cuadro de hoy');
+    }
+  }
+
+  Future<void> abrirComoSeCuenta(WidgetTester tester) async {
+    await tester.ensureVisible(find.text('¿Cómo se cuenta?'));
+    await tester.tap(find.text('¿Cómo se cuenta?'));
+    await tester.pumpAndSettle();
+  }
 
   Widget enHoja(Widget w) => SingleChildScrollView(padding: const EdgeInsets.all(16), child: w);
 
@@ -264,38 +296,62 @@ void main() {
   group('Todas las sucursales', () {
     testWidgets('la suma de cada cosa que se mide, con el desglose por sucursal', (tester) async {
       await montar(tester, lista(s: todas()), size: const Size(1280, 2600));
-      expect(find.text('Todas las sucursales'), findsOneWidget);
-      expect(find.text('Venta del mes'), findsOneWidget);
-      expect(find.text('3 sucursales · Diciembre 2026 · Calculado hasta ayer (9 dic)'), findsOneWidget);
+      expect(find.text('Todas las sucursales'), findsNWidgets(3), reason: 'una tarjeta por cada cosa que se suma');
+      expect(find.text('Venta del mes · Diciembre 2026 · 3 sucursales'), findsOneWidget);
       // Σ de Zona 10 y Antigua (Xela aún no se calcula y no entra).
       expect(find.text('Q415,320.75'), findsOneWidget);
       expect(find.text('de Q1,250,000.00'), findsOneWidget);
       expect(find.text('33%'), findsOneWidget);
-      expect(find.text('Q1,301,250.50 (104%)'), findsOneWidget);
-      expect(find.text('Adelantado Q52,417.52'), findsOneWidget);
+      // Contra lo que debería llevar hoy, la raya, lo de hoy, lo que falta y la proyección.
+      expect(find.text('Va adelante Q52,417.52'), findsOneWidget);
+      expect(find.text('Lo que debería llevar hoy: Q362,903.23'), findsOneWidget);
+      expect(find.text('Hoy (jueves) hay que vender'), findsOneWidget);
+      expect(find.text('Q62,500.80'), findsOneWidget, reason: 'la suma de lo de hoy de cada sucursal');
+      expect(find.text('Falta'), findsOneWidget);
       expect(find.text('Q834,679.25'), findsOneWidget);
+      expect(find.text('Si sigue así, cierra en'), findsNWidgets(2), reason: 'la venta y las cuentas');
+      expect(find.text('Q1,301,250.50'), findsOneWidget);
+      expect(find.text('104% de la meta'), findsOneWidget);
       expect(find.text('1 sucursal aún por calcular: no entra a la suma.'), findsOneWidget);
       // El desglose: cada sucursal con su porcentaje.
-      expect(find.text('Por sucursal'), findsNWidgets(3));
+      expect(find.text('POR SUCURSAL'), findsOneWidget);
       expect(find.text('Q250,000.50 de Q600,000.00'), findsOneWidget);
       expect(find.text('42%'), findsOneWidget);
       expect(find.text('Q165,320.25 de Q650,000.00'), findsOneWidget);
       expect(find.text('25%'), findsOneWidget);
       expect(find.text('Por calcular · meta Q400,000.00'), findsOneWidget);
       // Cuentas de una sola sucursal, ya cumplidas; unidades aún sin calcular.
-      expect(find.text('Cuentas de la semana'), findsOneWidget);
+      expect(find.textContaining('Cuentas de la semana · '), findsOneWidget);
       expect(find.text('312'), findsOneWidget);
       expect(find.text('Cumplida'), findsOneWidget);
-      expect(find.text('Unidades de Postres y bebidas calientes del mes'), findsOneWidget);
+      expect(find.text('Unidades de Postres y bebidas calientes del mes · 2 sucursales'), findsOneWidget);
       expect(find.text('Meta 830'), findsOneWidget);
       // Lo que no se suma lo dice; lo viejo del negocio y el equipo no salen.
       expect(find.text(kTicketSoloPorSucursal), findsOneWidget);
       expect(find.text('Hay 1 meta en pausa: se ve en su sucursal.'), findsOneWidget);
       expect(find.textContaining('Q99,999'), findsNothing);
       expect(find.textContaining('Beto'), findsNothing);
-      expect(find.text('Equipo'), findsNothing);
-      expect(find.textContaining(kDondeSePonenMetas), findsOneWidget);
+      expect(find.text('EQUIPO'), findsNothing);
+      // "¿Cómo se cuenta?" se abre al tocarlo.
+      expect(find.text(kComoSeCuenta.last), findsNothing);
+      await abrirComoSeCuenta(tester);
+      for (final t in kComoSeCuenta) {
+        // Cuándo se calcula también lo dice la meta de unidades, aún sin calcular.
+        expect(find.text(t), t == kCuandoSeCalcula ? findsNWidgets(2) : findsOneWidget, reason: t);
+      }
       expectSinEscritura();
+    });
+
+    testWidgets('con la lista de sucursales, las que no tienen meta dicen por qué', (tester) async {
+      await montar(
+        tester,
+        lista(s: todas(), listaSucursales: const [('l1', 'Zona 10'), ('l2', 'Antigua Guatemala Centro Histórico'), ('l3', 'Xela'), ('l4', 'Miami')]),
+        size: const Size(1280, 2600),
+      );
+      expect(find.text('Venta del mes · Diciembre 2026 · 3 de 4 sucursales con meta'), findsOneWidget);
+      expect(find.text('Miami'), findsOneWidget);
+      expect(find.text('Sin meta'), findsOneWidget);
+      expect(find.text('Por calcular · meta Q400,000.00'), findsOneWidget);
     });
 
     testWidgets('tocar una sucursal lleva a sus metas y las de su equipo', (tester) async {
@@ -311,8 +367,8 @@ void main() {
         MetasVentaBody(secciones: todas(sucursales: const {'l1': 'Zona 10'}), complementoActivo: true, hoy: hoy, onAbrir: (_) {}, tituloGlobal: 'Tus sucursales'),
         size: const Size(1280, 2000),
       );
-      expect(find.text('Tus sucursales'), findsOneWidget);
-      expect(find.text('1 sucursal · Diciembre 2026 · Calculado hasta ayer (9 dic)'), findsOneWidget);
+      expect(find.text('Tus sucursales'), findsWidgets);
+      expect(find.text('Venta del mes · Diciembre 2026 · 1 sucursal'), findsOneWidget);
       expect(find.text('de Q600,000.00'), findsWidgets);
     });
 
@@ -326,16 +382,16 @@ void main() {
       );
       await montar(tester, lista(s: s), size: const Size(1280, 2000));
       expect(find.text(kMonedasPorSeparado), findsOneWidget);
-      expect(find.text('Venta del mes'), findsNWidgets(2));
-      expect(find.textContaining('1 sucursal · en Q ·'), findsOneWidget);
-      expect(find.textContaining(r'1 sucursal · en US$ ·'), findsOneWidget);
+      expect(find.text('Venta del mes · Diciembre 2026 · 1 sucursal · en Q'), findsOneWidget);
+      expect(find.text(r'Venta del mes · Diciembre 2026 · 1 sucursal · en US$'), findsOneWidget);
       expect(find.text(r'US$31,000.00'), findsOneWidget);
     });
 
     testWidgets('sin metas dice dónde se ponen, sin botón para crear', (tester) async {
       await montar(tester, lista(s: const SeccionesMetas(todas: true)));
       expect(find.text('Todavía no hay metas'), findsOneWidget);
-      expect(find.text(kDondeSePonenMetas), findsOneWidget);
+      expect(find.text(kQuienLasPone), findsOneWidget);
+      expect(find.text('Metas de Venta'), findsOneWidget);
       expectSinEscritura();
     });
 
@@ -347,7 +403,8 @@ void main() {
             addTearDown(() => TemaManager.instancia.ponerSinGuardar(ThemeMode.dark));
             await montar(tester, lista(s: todas()), size: size, escala: escala);
             expectCifrasCompletas(tester);
-            expectContrasteDeCifras(tester, fondo: InicioColores.card);
+            expectContrasteDeCifras(tester, fondo: InicioColores.card, excepto: cuadroDestacado);
+            expectContrasteDelDestacado(tester);
             for (var i = 0; i < 3; i++) {
               await tester.drag(find.byType(Scrollable).first, const Offset(0, -700));
               await tester.pumpAndSettle();
@@ -362,31 +419,35 @@ void main() {
   group('una sucursal', () {
     testWidgets('sus metas y su equipo, cada meta con qué mide y su avance', (tester) async {
       await montar(tester, lista(), size: const Size(1280, 2600));
-      expect(find.text('Metas de la sucursal'), findsOneWidget);
-      expect(find.text('Equipo'), findsOneWidget);
-      expect(find.text('Zona 10 · Venta del mes'), findsOneWidget);
+      expect(find.text('EQUIPO'), findsOneWidget);
+      expect(find.text('Zona 10'), findsNWidgets(3), reason: 'venta, cuentas y ticket promedio');
+      expect(find.text('Venta del mes · Diciembre 2026'), findsOneWidget);
       expect(find.text('Q415,320.75'), findsOneWidget);
       expect(find.text('de Q1,250,000.00'), findsOneWidget);
       expect(find.text('33%'), findsOneWidget);
-      // Proyección con su porcentaje, adelantado contra lo esperado, y lo que falta.
-      expect(find.text('Q1,301,250.50 (104%)'), findsOneWidget);
-      expect(find.text('Adelantado Q52,417.52'), findsOneWidget);
+      // Contra lo esperado, lo de hoy, lo que falta y la proyección con su porcentaje.
+      expect(find.text('Va adelante Q52,417.52'), findsOneWidget);
+      expect(find.text('Lo que debería llevar hoy: Q362,903.23'), findsOneWidget);
+      expect(find.text('Hoy (jueves) hay que vender'), findsOneWidget);
+      expect(find.text('Q31,250.40'), findsOneWidget);
+      expect(find.text('Promedio: Q37,939.97 al día · 22 días'), findsOneWidget);
       expect(find.text('Q834,679.25'), findsOneWidget);
-      expect(find.text('Hoy (jueves)'), findsOneWidget);
-      expect(find.textContaining('Calculado hasta ayer (9 dic)'), findsWidgets);
+      expect(find.text('Q1,301,250.50'), findsOneWidget);
+      expect(find.text('104% de la meta'), findsOneWidget);
       // Cuentas: sin signo de dinero, y ya cumplida. El ticket promedio sí se ve aquí.
       expect(find.text('312'), findsOneWidget);
-      expect(find.text('Cumplida'), findsNWidgets(2));
-      expect(find.text('Zona 10 · Ticket promedio del mes'), findsOneWidget);
-      // Lo que no se ha calculado y lo pausado lo dicen.
-      expect(find.text('Por calcular'), findsOneWidget);
-      expect(find.textContaining(kSeSumaAlCerrar), findsWidgets);
-      expect(find.textContaining(RegExp(r'5:00|mañana|Hospedaje')), findsNothing);
+      expect(find.text('La cumplió'), findsOneWidget);
+      expect(find.text('Cumplida'), findsNWidgets(2), reason: 'la de cuentas y la de María (día cerrado)');
+      expect(find.text('Ticket promedio del mes · Diciembre 2026'), findsOneWidget);
+      // El equipo: lo que no se ha calculado y lo pausado lo dicen.
+      expect(find.text('Por calcular · meta 450'), findsOneWidget);
+      expect(find.text('Pausada · meta Q18,000.00'), findsOneWidget);
       expect(find.text('Pausada'), findsOneWidget);
-      expect(find.textContaining('Pausada en el POS'), findsOneWidget);
-      // Qué cuenta y dónde se ponen, donde se ven las metas.
-      expect(find.textContaining(kQueCuentaMetas), findsOneWidget);
-      expect(find.textContaining(kDondeSePonenMetas), findsOneWidget);
+      expect(find.textContaining(RegExp(r'5:00|mañana|Hospedaje')), findsNothing);
+      // Qué cuenta y dónde se ponen, al tocar "¿Cómo se cuenta?".
+      await abrirComoSeCuenta(tester);
+      expect(find.text(kCuandoSeCalcula), findsOneWidget);
+      expect(find.textContaining('(Más → Metas de Venta)'), findsOneWidget);
       expectSinEscritura();
     });
 
@@ -404,10 +465,10 @@ void main() {
       expect(find.text('de Q1,500,000.00'), findsOneWidget);
       expect(find.text('28%'), findsOneWidget);
       expect(find.text('Q1,084,679.25'), findsOneWidget, reason: 'lo que falta, contra el monto nuevo');
-      expect(find.text('Q1,301,250.50 (87%)'), findsOneWidget);
+      expect(find.text('87% de la meta'), findsOneWidget);
     });
 
-    testWidgets('con lo de hoy dice que va con lo de las cajas ya cerradas', (tester) async {
+    testWidgets('con lo de hoy, el detalle dice que va con lo de las cajas ya cerradas', (tester) async {
       final base = mesEnCurso('v1');
       final conHoy = AvanceMeta(
         metaId: 'v1',
@@ -432,9 +493,6 @@ void main() {
         hoyValor: 12500,
       );
       final fila = FilaMeta(meta: meta('v1', monto: 1250000), avance: conHoy, quien: 'Zona 10', signo: 'Q');
-      await montar(tester, lista(s: SeccionesMetas(sucursales: [fila])), size: const Size(360, 1200), escala: 1.35);
-      expect(find.text('Diciembre 2026 · Con lo de las cajas ya cerradas'), findsOneWidget);
-      expectCifrasCompletas(tester);
       await montar(tester, enHoja(DetalleMeta(fila: fila, hoy: hoy, historial: const [])), size: const Size(360, 2000), escala: 1.35);
       expect(find.text('Con lo de las cajas ya cerradas'), findsOneWidget);
       expectCifrasCompletas(tester);
@@ -443,8 +501,35 @@ void main() {
     testWidgets('tocar una meta la abre', (tester) async {
       FilaMeta? abierta;
       await montar(tester, lista(onAbrir: (f) => abierta = f), size: const Size(1280, 2600));
-      await tester.tap(find.text('Zona 10 · Cuentas de la semana'));
+      await tester.tap(find.textContaining('Cuentas de la semana'));
       expect(abierta, zona10);
+    });
+
+    testWidgets('tocar a alguien del equipo abre sus cuadros; de ahí, su día por día', (tester) async {
+      FilaMeta? abierta;
+      final enCurso = FilaMeta(
+        meta: meta('e5', alcance: AlcanceMeta.empleado, uid: 'u5', nombre: 'Darlin', monto: 500),
+        avance: mesEnCurso('e5', meta: 500, avance: 188, esperado: 111.84, proyeccion: 840.49),
+        quien: 'Darlin',
+        sucursal: 'Zona 10',
+        signo: 'Q',
+      );
+      await montar(tester, lista(s: SeccionesMetas(empleados: [enCurso]), onAbrir: (f) => abierta = f), size: const Size(360, 1400));
+      expect(find.text('Q188.00 de Q500.00'), findsOneWidget);
+      expect(find.text('Va adelante Q76.16'), findsOneWidget);
+      expect(find.byType(CuadroMeta), findsNothing);
+      await tester.tap(find.text('Darlin'));
+      await tester.pumpAndSettle();
+      expect(find.text('Hoy (jueves) hay que vender'), findsOneWidget);
+      expect(find.text('Q312.00'), findsOneWidget, reason: 'lo que falta');
+      expectCifrasCompletas(tester);
+      await tester.tap(find.text('Ver día por día y períodos anteriores'));
+      expect(abierta, enCurso);
+      expect(find.byType(CuadroMeta), findsWidgets);
+      // Volver a tocarla la cierra.
+      await tester.tap(find.text('Darlin'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CuadroMeta), findsNothing);
     });
 
     testWidgets('sin el complemento lo explica', (tester) async {
@@ -466,7 +551,8 @@ void main() {
     testWidgets('sin metas dice dónde se ponen, sin botón para crear', (tester) async {
       await montar(tester, lista(s: const SeccionesMetas()));
       expect(find.text('Esta sucursal no tiene metas'), findsOneWidget);
-      expect(find.text(kDondeSePonenMetas), findsOneWidget);
+      expect(find.text(kQuienLasPone), findsOneWidget);
+      expect(find.text('Metas de Venta'), findsOneWidget);
       expectSinEscritura();
     });
 
@@ -478,7 +564,8 @@ void main() {
             addTearDown(() => TemaManager.instancia.ponerSinGuardar(ThemeMode.dark));
             await montar(tester, lista(), size: size, escala: escala);
             expectCifrasCompletas(tester);
-            expectContrasteDeCifras(tester, fondo: InicioColores.card);
+            expectContrasteDeCifras(tester, fondo: InicioColores.card, excepto: cuadroDestacado);
+            expectContrasteDelDestacado(tester);
             await tester.drag(find.byType(Scrollable).first, const Offset(0, -1400));
             await tester.pumpAndSettle();
             expectCifrasCompletas(tester);
