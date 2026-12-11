@@ -91,7 +91,7 @@ void main() {
     });
 
     testWidgets('los avisos que no son diarios no traen botón de hora', (t) async {
-      for (final k in ['cash_open', 'cash_close', 'courtesy', 'cancellation', 'expense', 'inventory_movement']) {
+      for (final k in ['cash_open', 'cash_close', 'courtesy', 'cancellation', 'items_after_payment', 'expense', 'inventory_movement']) {
         await montar(t, k, _Almacen());
         expect(find.textContaining('A las '), findsNothing, reason: k);
       }

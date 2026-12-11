@@ -400,6 +400,56 @@ void main() {
       expect(ManagerNotificationType.desde('courtesy_given'), ManagerNotificationType.cortesia);
       expect(ManagerNotificationType.desde('item_voided'), ManagerNotificationType.anulacion);
       expect(ManagerNotificationType.desde('order_cancelled'), ManagerNotificationType.cuentaCancelada);
+      expect(ManagerNotificationType.desde('items_after_payment'), ManagerNotificationType.sinCobrar);
+    });
+
+    // El texto y los datos son los que arma functions/notifications/avisosDeOrden.js
+    // (armarTrasCobro) con la Mesa 12 de Restaurante Esmeralda.
+    test('quedó sin cobrar: lo que falta en grande, quién y quién cobró', () {
+      final r = AvisoResumen.de(aviso(
+        ManagerNotificationType.sinCobrar,
+        '💸 Quedó sin cobrar — Tactic',
+        'Mesa 12 #N16: Ligia Cho agregó 2× Porcion de Tortillas - Individual (Q4.00) a las 10:53, '
+            'pero llegó al sistema después del cobro (Henry Bin, 11:21). Quedan Q4.00 sin cobrar.',
+        data: {
+          'quien': 'Ligia Cho', 'monto': 'Q4.00', 'pendiente': 'Q4.00',
+          'detalle': '2× Porcion de Tortillas - Individual', 'lugar': 'Mesa 12', 'numero': '#N16',
+          'sucursal': 'Tactic', 'cobro_por': 'Henry Bin', 'hora_agregado': '10:53',
+          'hora_cobro': '11:21', 'antes_del_cobro': 'true',
+        },
+      ));
+      expect(r.titulo, 'Quedó sin cobrar');
+      expect(r.pildora!.texto, 'Llegó tarde');
+      expect(r.descripcion,
+          'Ligia Cho · 2× Porcion de Tortillas - Individual · #N16 · Mesa 12 · Cobró Henry Bin · Tactic');
+      expect(r.monto, 'Q4.00');
+      expect(r.tono, TonoAviso.bad);
+    });
+
+    test('quedó sin cobrar, agregado después del cobro: sin la píldora de tarde', () {
+      final r = AvisoResumen.de(aviso(
+        ManagerNotificationType.sinCobrar,
+        '💸 Quedó sin cobrar — Tactic',
+        'Mesa 12 #N16: Ligia Cho agregó 1× Café (Q10.00) a la cuenta ya cobrada (Henry Bin, 11:21). '
+            'Quedan Q10.00 sin cobrar.',
+        data: {'quien': 'Ligia Cho', 'pendiente': 'Q10.00', 'antes_del_cobro': 'false'},
+      ));
+      expect(r.pildora, isNull);
+      expect(r.monto, 'Q10.00');
+    });
+
+    test('quedó sin cobrar sin datos: se muestra tal cual, en rojo', () {
+      final r = AvisoResumen.de(aviso(
+        ManagerNotificationType.sinCobrar,
+        '💸 Quedó sin cobrar — Tactic',
+        'Algo quedó sin cobrar',
+      ));
+      expect(r.tono, TonoAviso.bad);
+      expect(AvisoResumen.quitarEmoji('💸 Quedó sin cobrar — Tactic'), 'Quedó sin cobrar — Tactic');
+    });
+
+    test('quedó sin cobrar es una alerta', () {
+      expect(aviso(ManagerNotificationType.sinCobrar, 't', 'b').esAlerta, isTrue);
     });
   });
 

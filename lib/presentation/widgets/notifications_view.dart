@@ -48,7 +48,7 @@ Color _fondoDe(TonoAviso t) => switch (t) {
 
 /// La familia de un aviso en los filtros. Las tres primeras son las del
 /// diseño y siempre se ofrecen; las otras solo si hay alguno.
-enum _Familia { stock, caja, inventario, retiros, gastos, ventas, metas, cortesias, anulaciones, otros }
+enum _Familia { stock, caja, inventario, sinCobrar, retiros, gastos, ventas, metas, cortesias, anulaciones, otros }
 
 _Familia _familiaDe(ManagerNotificationType t) => switch (t) {
       ManagerNotificationType.stockBajo => _Familia.stock,
@@ -68,11 +68,13 @@ _Familia _familiaDe(ManagerNotificationType t) => switch (t) {
       ManagerNotificationType.anulacion ||
       ManagerNotificationType.cuentaCancelada =>
         _Familia.anulaciones,
+      ManagerNotificationType.sinCobrar => _Familia.sinCobrar,
       ManagerNotificationType.otro => _Familia.otros,
     };
 
 String _nombreDe(_Familia f) => switch (f) {
       _Familia.stock => 'Stock bajo',
+      _Familia.sinCobrar => 'Sin cobrar',
       _Familia.caja => 'Caja',
       _Familia.inventario => 'Inventario',
       _Familia.retiros => 'Retiros',
@@ -86,7 +88,7 @@ String _nombreDe(_Familia f) => switch (f) {
 
 /// El puntito de color del filtro.
 Color _puntoDe(_Familia f) => switch (f) {
-      _Familia.stock => _C.bad,
+      _Familia.stock || _Familia.sinCobrar => _C.bad,
       _Familia.caja => _C.gift,
       _Familia.inventario => _C.don,
       _Familia.retiros || _Familia.gastos || _Familia.anulaciones => _C.warn,

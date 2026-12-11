@@ -354,6 +354,30 @@ class AvisoResumen {
           tono: cobrada ? TonoAviso.bad : TonoAviso.warn,
         );
 
+      // Lo que llegó a una cuenta ya cobrada: el monto grande es lo que falta
+      // cobrar; lo agregado y quién cobró van en la descripción.
+      case ManagerNotificationType.sinCobrar:
+        final pendiente = _dato(n, 'pendiente');
+        final quien = _dato(n, 'quien');
+        if (pendiente == null || quien == null) return simple(TonoAviso.bad);
+        final cobro = _dato(n, 'cobro_por');
+        return AvisoResumen(
+          titulo: 'Quedó sin cobrar',
+          pildora: n.data['antes_del_cobro'] == 'true'
+              ? const PildoraAviso('Llegó tarde', TonoAviso.bad)
+              : null,
+          descripcion: _unir([
+            quien,
+            _dato(n, 'detalle'),
+            _dato(n, 'numero'),
+            _dato(n, 'lugar'),
+            if (cobro != null) 'Cobró $cobro',
+            _dato(n, 'sucursal'),
+          ]),
+          monto: pendiente,
+          tono: TonoAviso.bad,
+        );
+
       // Metas de Venta: el servidor manda el porcentaje y lo logrado (con su
       // moneda si es dinero); quién es la meta va en el título ("— Zona 10").
       case ManagerNotificationType.metaCumplida:

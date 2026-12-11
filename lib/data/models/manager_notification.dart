@@ -19,6 +19,10 @@ enum ManagerNotificationType {
   anulacion('item_voided'),
   cuentaCancelada('order_cancelled'),
 
+  /// A una cuenta YA cobrada le llegaron productos y quedó con saldo sin cobrar
+  /// (un teléfono sin internet que los subió tarde). Lo manda avisosDeOrden.
+  sinCobrar('items_after_payment'),
+
   /// Metas de Venta: una meta llegó a su monto antes de que cierre su período.
   metaCumplida('sales_goal_reached'),
 
@@ -54,6 +58,7 @@ extension ManagerNotificationLook on ManagerNotificationType {
         ManagerNotificationType.cortesia => Icons.card_giftcard_rounded,
         ManagerNotificationType.anulacion => Icons.remove_circle_outline_rounded,
         ManagerNotificationType.cuentaCancelada => Icons.cancel_rounded,
+        ManagerNotificationType.sinCobrar => Icons.money_off_rounded,
         ManagerNotificationType.metaCumplida => Icons.flag_rounded,
         ManagerNotificationType.metaCerrada => Icons.outlined_flag_rounded,
         ManagerNotificationType.otro => Icons.notifications_rounded,
@@ -80,6 +85,8 @@ extension ManagerNotificationLook on ManagerNotificationType {
         ManagerNotificationType.anulacion ||
         ManagerNotificationType.cuentaCancelada =>
           const Color(0xFFFBBF24),
+        // Plata que se le debe al negocio: hay que ir a cobrarla.
+        ManagerNotificationType.sinCobrar => const Color(0xFFF87171),
         // Las metas son ventas: en verde.
         ManagerNotificationType.metaCumplida ||
         ManagerNotificationType.metaCerrada =>
@@ -103,6 +110,7 @@ extension ManagerNotificationLook on ManagerNotificationType {
         ManagerNotificationType.anulacion ||
         ManagerNotificationType.cuentaCancelada =>
           'Anulaciones',
+        ManagerNotificationType.sinCobrar => 'Sin cobrar',
         ManagerNotificationType.metaCumplida ||
         ManagerNotificationType.metaCerrada =>
           'Metas',
@@ -135,6 +143,7 @@ class ManagerNotification {
   /// único aviso de la lista que puede exigir una acción esa misma noche.
   bool get esAlerta =>
       tipo == ManagerNotificationType.stockBajo ||
+      tipo == ManagerNotificationType.sinCobrar ||
       (tipo == ManagerNotificationType.cajaCerrada &&
           data['cuadro'] == 'false');
 

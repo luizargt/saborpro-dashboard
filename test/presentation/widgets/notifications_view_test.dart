@@ -192,6 +192,19 @@ void main() {
         cuando: DateTime(2026, 11, 20, 8, 20),
       );
 
+  ManagerNotification sinCobrar() => aviso(
+        'sinCobrar',
+        ManagerNotificationType.sinCobrar,
+        '💸 Quedó sin cobrar — Tactic',
+        'Mesa 12 #N16: Ligia Cho agregó 2× Porcion de Tortillas - Individual (Q4.00) a las 10:53, '
+            'pero llegó al sistema después del cobro (Henry Bin, 11:21). Quedan Q4.00 sin cobrar.',
+        data: {
+          'quien': 'Ligia Cho', 'monto': 'Q4.00', 'pendiente': 'Q4.00', 'numero': '#N16',
+          'lugar': 'Mesa 12', 'sucursal': 'Tactic', 'cobro_por': 'Henry Bin', 'antes_del_cobro': 'true',
+        },
+        cuando: DateTime(2026, 11, 20, 8, 30),
+      );
+
   void tamano(WidgetTester tester, Size s) {
     tester.view.physicalSize = s;
     tester.view.devicePixelRatio = 1.0;
@@ -320,6 +333,20 @@ void main() {
         'Todos', '5', 'Stock bajo', '1', 'Caja', '0', 'Inventario', '0',
         'Ventas', '1', 'Cortesías', '1', 'Anulaciones', '2',
       ]);
+    });
+
+    testWidgets('Sin cobrar aparece solo si hay, después de los tres fijos', (tester) async {
+      await montar(tester, [stock()]);
+      expect(textosDeFiltros().contains('Sin cobrar'), isFalse);
+
+      await montar(tester, [stock(), sinCobrar(), anulacion()]);
+      expect(textosDeFiltros(), [
+        'Todos', '3', 'Stock bajo', '1', 'Caja', '0', 'Inventario', '0',
+        'Sin cobrar', '1', 'Anulaciones', '1',
+      ]);
+      await elegir(tester, 'Sin cobrar');
+      expect(find.text('Quedó sin cobrar'), findsOneWidget);
+      expect(find.text('Producto anulado'), findsNothing);
     });
 
     testWidgets('elegir Anulaciones deja las dos clases de anulación y nada más', (tester) async {

@@ -72,6 +72,12 @@ class NotificationSettingsScreen extends StatefulWidget {
       subtitle: 'Cuando alguien anula un producto o cancela una cuenta completa',
       icon: Icons.remove_circle_outline_rounded,
     ),
+    'items_after_payment': CopiaPreferencia(
+      title: 'Productos que quedaron sin cobrar',
+      subtitle: 'Cuando a una cuenta ya cobrada le llega un producto, por ejemplo '
+          'de un teléfono que estaba sin internet',
+      icon: Icons.money_off_rounded,
+    ),
     // La llave sigue siendo 'expense' porque es la que consultan las Cloud
     // Functions y la que ya está guardada en los documentos de usuario en
     // producción; renombrarla apagaría el aviso a quien lo tenga configurado.

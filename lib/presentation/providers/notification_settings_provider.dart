@@ -63,6 +63,7 @@ class NotificationSettingsProvider extends ChangeNotifier {
     'yesterday_sales',
     'courtesy',
     'cancellation',
+    'items_after_payment',
     'expense',
     'inventory_movement',
     'low_stock_summary',
